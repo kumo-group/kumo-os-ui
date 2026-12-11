@@ -13,8 +13,8 @@ The playground reads `?demo=spotlight` and opens the palette on load. Same patte
 
 ```tsx
 import { useEffect } from "react";
-import { useWindowManager } from "@react-ui-os/core";
-import { SPOTLIGHT_OPEN_EVENT } from "@react-ui-os/desktop";
+import { useWindowManager } from "@kumo-group/os-ui-core";
+import { SPOTLIGHT_OPEN_EVENT } from "@kumo-group/os-ui-desktop";
 
 function DemoActivator() {
   const { openWindow } = useWindowManager();
@@ -49,7 +49,7 @@ The activator must be rendered as a child of `<Desktop>` so `useWindowManager()`
 Pass a custom [`StorageAdapter`](/api/storageadapter/) that writes to your backend instead of `localStorage`. The window manager treats it the same way. The interface is synchronous: `get` returns a value now, not a promise. Back a remote store with an in-memory cache, hydrate it before mounting, and write through in the background.
 
 ```tsx
-import type { StorageAdapter } from "@react-ui-os/core";
+import type { StorageAdapter } from "@kumo-group/os-ui-core";
 
 function createRemoteStorage(initial: Record<string, unknown>): StorageAdapter {
   const cache = new Map<string, unknown>(Object.entries(initial));
@@ -95,7 +95,7 @@ Apps don't have to be a literal array; anything that resolves to an `App[]` work
 
 ```tsx
 import { useEffect, useState } from "react";
-import type { App } from "@react-ui-os/core";
+import type { App } from "@kumo-group/os-ui-core";
 
 function App() {
   const [apps, setApps] = useState<App[] | null>(null);
@@ -127,7 +127,7 @@ A source that calls a remote API on every keystroke is one network hop per chara
 
 ```tsx
 import { useEffect, useRef } from "react";
-import { registerSpotlightSource } from "@react-ui-os/desktop";
+import { registerSpotlightSource } from "@kumo-group/os-ui-desktop";
 
 export function RemoteSearchSource() {
   const cacheRef = useRef<Map<string, unknown[]>>(new Map());
@@ -177,7 +177,7 @@ The window manager doesn't own routing, but it doesn't fight it either. Route co
 ```tsx
 // app/(routes)/files/page.tsx
 import { useEffect } from "react";
-import { useWindowManager } from "@react-ui-os/core";
+import { useWindowManager } from "@kumo-group/os-ui-core";
 
 export default function FilesRoute() {
   const { openWindow } = useWindowManager();
@@ -195,7 +195,7 @@ export default function FilesRoute() {
 A system window can be opened with `args` and the name resolved per instance. Two windows with different args coexist as distinct windows.
 
 ```tsx
-import { registerSystemWindow } from "@react-ui-os/desktop";
+import { registerSystemWindow } from "@kumo-group/os-ui-desktop";
 
 registerSystemWindow("inspector", {
   name: ({ targetId }) => `Inspector: ${String(targetId)}`,
@@ -215,7 +215,7 @@ See [`SystemWindowArgs`](/changelog/#unreleased) for the underlying serializatio
 A folder icon should only show up when there's something in it. `appearsAsDesktopIcon` is the gate: it reads from the storage adapter so the same predicate sees per-user state in a multi-tenant deploy.
 
 ```tsx
-import { registerSystemWindow } from "@react-ui-os/desktop";
+import { registerSystemWindow } from "@kumo-group/os-ui-desktop";
 import { hasRecents } from "./recents";
 
 registerSystemWindow("recents", {

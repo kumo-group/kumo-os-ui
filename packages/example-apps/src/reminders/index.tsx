@@ -1,6 +1,6 @@
-import type { App, AppContentProps } from "@react-ui-os/core";
-import { RemindersIcon } from "@react-ui-os/icons";
-import { RemindersFluentIcon } from "@react-ui-os/icons";
+import type { App, AppContentProps } from "@kumo-group/os-ui-core";
+import { RemindersIcon } from "@kumo-group/os-ui-icons";
+import { RemindersFluentIcon } from "@kumo-group/os-ui-icons";
 import { RemindersContent } from "./RemindersContent";
 
 function Content({ appId }: AppContentProps) {

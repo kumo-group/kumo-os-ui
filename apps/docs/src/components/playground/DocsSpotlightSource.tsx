@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { registerSpotlightSource } from "@react-ui-os/desktop";
+import { registerSpotlightSource } from "@kumo-group/os-ui-desktop";
 
 interface DocsPage {
   id: string;
@@ -181,7 +181,7 @@ export function DocsSpotlightSource() {
       typeof window !== "undefined" && window.parent && window.parent !== window
         ? window.parent.location?.origin
         : window.location.origin;
-    const prefix = baseUrl ? `${baseUrl}/react-ui-os` : "/react-ui-os";
+    const prefix = baseUrl ? `${baseUrl}/kumo-os-ui` : "/kumo-os-ui";
 
     return registerSpotlightSource("docs-pages", (query) => {
       if (!query) {

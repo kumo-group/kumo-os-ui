@@ -1,4 +1,4 @@
-import type { StorageAdapter } from "@react-ui-os/core";
+import type { StorageAdapter } from "@kumo-group/os-ui-core";
 
 export interface Note {
   id: string;

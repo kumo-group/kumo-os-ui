@@ -19,9 +19,9 @@ Not every operator sees every tool. Resolve the app list from the signed-in user
 
 ```tsx title="src/Console.tsx"
 import { useEffect, useState } from "react";
-import { Desktop } from "@react-ui-os/desktop";
-import { macosTheme } from "@react-ui-os/theme-macos";
-import type { App } from "@react-ui-os/core";
+import { Desktop } from "@kumo-group/os-ui-desktop";
+import { macosTheme } from "@kumo-group/os-ui-theme-macos";
+import type { App } from "@kumo-group/os-ui-core";
 import { deployApp, flagsApp, userLookupApp, onCallApp, metricsApp } from "./tools";
 
 const TOOLS_BY_ROLE: Record<string, App[]> = {
@@ -50,7 +50,7 @@ Incident state, deploy-in-progress, queue depth: anything an operator needs to g
 
 ```tsx title="src/IncidentStatus.tsx"
 import { useEffect } from "react";
-import { registerStatusItem } from "@react-ui-os/desktop";
+import { registerStatusItem } from "@kumo-group/os-ui-desktop";
 import { IncidentDot } from "./icons";
 import { useIncidentLevel } from "./incidents";
 
@@ -77,7 +77,7 @@ Mount `<IncidentStatus />` as a [headless companion](/components/desktop/#with-a
 A deploy or a backfill runs longer than anyone watches. Fire a notification from the job's completion handler; it surfaces as a toast and lands in the Notification Center even if the operator was in another tool. The handler can call `notify` from anywhere, no dispatcher to thread through.
 
 ```tsx title="src/deploy.ts"
-import { notify } from "@react-ui-os/core";
+import { notify } from "@kumo-group/os-ui-core";
 
 export async function runDeploy(service: string) {
   const job = await startDeploy(service);
@@ -105,7 +105,7 @@ export async function runDeploy(service: string) {
 Engineers move between a laptop and a desk machine. Back the desktop with a [`StorageAdapter`](/api/storageadapter/) that writes to your service instead of `localStorage`, and the accent, dock position, and window arrangement they set on one machine are there on the next.
 
 ```tsx
-import { Desktop } from "@react-ui-os/desktop";
+import { Desktop } from "@kumo-group/os-ui-desktop";
 
 <Desktop apps={apps} theme={macosTheme} storage={remoteStorage} />;
 ```

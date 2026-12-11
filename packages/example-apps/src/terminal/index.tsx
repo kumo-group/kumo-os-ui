@@ -1,7 +1,7 @@
-import type { App } from "@react-ui-os/core";
+import type { App } from "@kumo-group/os-ui-core";
 import { TerminalContent } from "./Terminal";
-import { TerminalIcon } from "@react-ui-os/icons";
-import { TerminalFluentIcon } from "@react-ui-os/icons";
+import { TerminalIcon } from "@kumo-group/os-ui-icons";
+import { TerminalFluentIcon } from "@kumo-group/os-ui-icons";
 
 export const terminalApp: App = {
   id: "terminal",

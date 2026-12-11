@@ -1,4 +1,4 @@
-import { useTheme } from "@react-ui-os/desktop";
+import { useTheme } from "@kumo-group/os-ui-desktop";
 
 export type ThemeChoice = "macos" | "windows" | "ubuntu";
 

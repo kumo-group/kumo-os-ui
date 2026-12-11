@@ -12,8 +12,8 @@ import TypeTable from "~/components/TypeTable.astro";
 ## Import
 
 ```tsx
-import { registerSpotlightSource } from "@react-ui-os/desktop";
-import type { SpotlightSource, SpotlightResult } from "@react-ui-os/desktop";
+import { registerSpotlightSource } from "@kumo-group/os-ui-desktop";
+import type { SpotlightSource, SpotlightResult } from "@kumo-group/os-ui-desktop";
 ```
 
 ## Signature
@@ -80,11 +80,11 @@ This means you can register a source against unstable data without guarding ever
 
 ## Example: docs pages
 
-The react-ui-os docs site registers a source so Cmd-K finds docs pages, not just apps. Activating a row escapes the playground iframe and navigates the parent docs frame to the matching path.
+The kumo-os-ui docs site registers a source so Cmd-K finds docs pages, not just apps. Activating a row escapes the playground iframe and navigates the parent docs frame to the matching path.
 
 ```tsx
 import { useEffect } from "react";
-import { registerSpotlightSource } from "@react-ui-os/desktop";
+import { registerSpotlightSource } from "@kumo-group/os-ui-desktop";
 
 const PAGES = [
   { name: "Window", path: "/components/window/" },
@@ -126,7 +126,7 @@ Mount it inside `<Desktop>` as a child so any provider context (`useWindowManage
 
 ## When to prefer `registerSystemWindow` instead
 
-If activating the result should open a window that lives inside react-ui-os (chrome, traffic lights, dock indicator, minimize-to-genie, all of it), register a system window instead. Every entry in the system-window registry is automatically a Spotlight result, with `openWindow(...)` wired as the activator.
+If activating the result should open a window that lives inside kumo-os-ui (chrome, traffic lights, dock indicator, minimize-to-genie, all of it), register a system window instead. Every entry in the system-window registry is automatically a Spotlight result, with `openWindow(...)` wired as the activator.
 
 Reach for `registerSpotlightSource` when the activation is anything else: navigate, open a URL, dispatch an event, mutate app state.
 

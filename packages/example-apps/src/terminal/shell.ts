@@ -61,7 +61,7 @@ interface CommandDef {
 }
 
 const ABOUT_LINE =
-  "react-ui-os: a React component library that ships a working OS-style desktop. Apps are data, themes are token bags.";
+  "kumo-os-ui: a React component library that ships a working OS-style desktop. Apps are data, themes are token bags.";
 
 /**
  * The fake filesystem. A small home tree with a couple of directories and
@@ -79,7 +79,7 @@ export function createFileSystem(): FsNode {
           "readme.txt": {
             type: "file",
             content:
-              "Welcome to the react-ui-os terminal.\nTry: help, ls, cat Documents/notes.md, open calculator.",
+              "Welcome to the kumo-os-ui terminal.\nTry: help, ls, cat Documents/notes.md, open calculator.",
           },
           "notes.md": {
             type: "file",
@@ -227,7 +227,7 @@ const COMMANDS: Record<string, CommandDef> = {
     },
   },
   about: {
-    summary: "About react-ui-os.",
+    summary: "About kumo-os-ui.",
     usage: "about",
     run: () => ({ output: [ABOUT_LINE], signal: { type: "none" } }),
   },

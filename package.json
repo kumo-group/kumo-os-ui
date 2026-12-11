@@ -1,7 +1,7 @@
 {
-  "name": "react-ui-os",
+  "name": "kumo-os-ui",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "license": "MIT",
   "packageManager": "pnpm@10.28.2",
   "scripts": {
@@ -11,7 +11,8 @@
     "typecheck": "turbo typecheck",
     "lint": "turbo lint",
     "format:check": "prettier --check .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "release:publish": "pnpm build && pnpm -r publish --access public"
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",

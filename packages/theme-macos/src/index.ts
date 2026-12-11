@@ -1,4 +1,4 @@
-import type { OsTheme } from "@react-ui-os/core";
+import type { OsTheme } from "@kumo-group/os-ui-core";
 
 export interface MacosThemeOptions {
   /**
@@ -295,4 +295,4 @@ export function createMacosTheme(options: MacosThemeOptions = {}): OsTheme {
  */
 export const macosTheme: OsTheme = createMacosTheme();
 
-export type { OsTheme } from "@react-ui-os/core";
+export type { OsTheme } from "@kumo-group/os-ui-core";

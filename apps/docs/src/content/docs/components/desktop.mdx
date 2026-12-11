@@ -14,14 +14,14 @@ The `Desktop` component is the one-line entry point. It wraps the provider stack
 ## Import
 
 ```tsx
-import { Desktop } from "@react-ui-os/desktop";
-import { macosTheme } from "@react-ui-os/theme-macos";
+import { Desktop } from "@kumo-group/os-ui-desktop";
+import { macosTheme } from "@kumo-group/os-ui-theme-macos";
 ```
 
 ## Usage
 
 ```tsx
-import type { App } from "@react-ui-os/core";
+import type { App } from "@kumo-group/os-ui-core";
 
 const apps: App[] = [{ id: "notes", name: "Notes", content: () => <h1>Notes</h1> }];
 
@@ -67,7 +67,7 @@ const apps = [{ id: "hello", name: "Hello", content: () => <h1>Hello</h1> }];
 ### With a custom brand and the Windows theme
 
 ```tsx
-import { createWindowsTheme } from "@react-ui-os/theme-windows";
+import { createWindowsTheme } from "@kumo-group/os-ui-theme-windows";
 
 const theme = createWindowsTheme({ wallpaperSrc: "/windows-wallpaper.jpg" });
 
@@ -98,7 +98,7 @@ function DemoActivator() {
 Server-backed prefs so a user's accent + dock position follow them across devices:
 
 ```tsx
-import type { StorageAdapter } from "@react-ui-os/core";
+import type { StorageAdapter } from "@kumo-group/os-ui-core";
 
 const remoteStorage: StorageAdapter = {
   get: (key) => fetchPref(key),

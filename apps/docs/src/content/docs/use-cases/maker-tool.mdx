@@ -7,7 +7,7 @@ sidebar:
 
 The product is one focused app that makes things: a parametric part generator, a chart builder, a label designer, a loop sketcher. Unlike the other shapes, the dock is not full of tools; there is essentially one. What the app needs from an OS is everything around the canvas: somewhere to keep the exports, a way to reopen a reference while editing, saved presets you can recall by name. A desktop shell hands all of that to a single app for free.
 
-This is the shape react-ui-os grew out of. [Mintables](/showcase/#mintables) was a 3D-part generator that built an OS-style desktop around itself; the library is that desktop, generalized.
+This is the shape kumo-os-ui grew out of. [Mintables](/showcase/#mintables) was a 3D-part generator that built an OS-style desktop around itself; the library is that desktop, generalized.
 
 ## Why the metaphor fits
 
@@ -20,7 +20,7 @@ This is the shape react-ui-os grew out of. [Mintables](/showcase/#mintables) was
 The generator is an ordinary [`App`](/components/desktop/#props). Everything below hangs off it; the app itself only renders its canvas.
 
 ```tsx title="src/generator.tsx"
-import type { App } from "@react-ui-os/core";
+import type { App } from "@kumo-group/os-ui-core";
 import { GeneratorIcon } from "./icon";
 import { Canvas } from "./Canvas";
 
@@ -43,7 +43,7 @@ import {
   registerSystemWindow,
   FileExplorer,
   type ExplorerItem,
-} from "@react-ui-os/desktop";
+} from "@kumo-group/os-ui-desktop";
 import { useDownloads, hasDownloads, removeDownload, reopen } from "./downloads";
 
 function DownloadsFolder() {
@@ -93,7 +93,7 @@ A maker tool lives and dies by its saved presets. Register a [Spotlight source](
 
 ```tsx title="src/preset-source.tsx"
 import { useEffect } from "react";
-import { registerSpotlightSource } from "@react-ui-os/desktop";
+import { registerSpotlightSource } from "@kumo-group/os-ui-desktop";
 import { listPresets, applyPreset } from "./presets";
 
 export function PresetSpotlightSource() {
@@ -121,8 +121,8 @@ Mount `<PresetSpotlightSource />` inside `<Desktop>`. Typing a preset's name in 
 The macOS theme is the cinematic look this shape suits. Build `theme-macos` with your wallpaper and mount the single app:
 
 ```tsx title="src/App.tsx"
-import { Desktop } from "@react-ui-os/desktop";
-import { createMacosTheme } from "@react-ui-os/theme-macos";
+import { Desktop } from "@kumo-group/os-ui-desktop";
+import { createMacosTheme } from "@kumo-group/os-ui-theme-macos";
 import { generatorApp } from "./generator";
 
 const theme = createMacosTheme({ wallpaperSrc: "/macos-wallpaper.jpg" });

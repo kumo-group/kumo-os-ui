@@ -1,6 +1,6 @@
 "use client";
 
-import { useWindowManager } from "@react-ui-os/core";
+import { useWindowManager } from "@kumo-group/os-ui-core";
 import { Window } from "./Window";
 
 /**

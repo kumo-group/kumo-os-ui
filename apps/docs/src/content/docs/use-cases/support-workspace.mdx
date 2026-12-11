@@ -20,7 +20,7 @@ The product is the console a support or success agent lives in all day. They are
 A [system window](/components/window/) opened with `args` becomes one distinct window per argument set. Register the ticket window once; open it per ticket id and each gets its own draggable, snappable frame with the ticket number in the title bar.
 
 ```tsx title="src/ticket-window.tsx"
-import { registerSystemWindow } from "@react-ui-os/desktop";
+import { registerSystemWindow } from "@kumo-group/os-ui-desktop";
 import { TicketThread } from "./TicketThread";
 
 registerSystemWindow("ticket", {
@@ -54,7 +54,7 @@ Nothing to wire: snapping is part of every window `<Desktop>` renders. The full 
 Give each queue or context its own [workspace](/components/workspaces/) so layouts do not collide. Billing tickets live on one, technical on another, and an agent flips between them with **Ctrl + Alt + ←/→** without tearing down either arrangement. The menu-bar pips show which one is active.
 
 ```tsx
-import { useWindowManager } from "@react-ui-os/core";
+import { useWindowManager } from "@kumo-group/os-ui-core";
 
 function QueueSwitcher() {
   const { state, switchWorkspace } = useWindowManager();
@@ -74,7 +74,7 @@ New assignments should reach the agent without stealing focus from the ticket th
 
 ```tsx title="src/TicketInbox.tsx"
 import { useEffect } from "react";
-import { notify, useWindowManager } from "@react-ui-os/core";
+import { notify, useWindowManager } from "@kumo-group/os-ui-core";
 import { subscribeAssignments } from "./queue";
 
 export function TicketInbox() {

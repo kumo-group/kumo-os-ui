@@ -9,8 +9,8 @@ import type {
   SelectField,
   SettingsPrefs,
   ToggleField,
-} from "@react-ui-os/core";
-import { getPath } from "@react-ui-os/core";
+} from "@kumo-group/os-ui-core";
+import { getPath } from "@kumo-group/os-ui-core";
 import { useSettings, useTheme } from "./desktop-context";
 import { getRequestedSection, subscribeSettingsNav } from "./settings-nav";
 import { Slider, Toggle } from "./primitives";

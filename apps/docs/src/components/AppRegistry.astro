@@ -8,7 +8,7 @@
  */
 import type { ComponentType } from "react";
 import registry from "../../../../registry.json";
-import { exampleApps } from "@react-ui-os/example-apps";
+import { exampleApps } from "@kumo-group/os-ui-example-apps";
 
 // The registry manifest is pure data, so the real app icons (the same glyphs
 // the dock paints) come from the app objects. Apps from other registries that
@@ -37,11 +37,11 @@ interface Registry {
 const reg = registry as Registry;
 const items = [...reg.apps].sort((a, b) => a.name.localeCompare(b.name));
 
-const installCommand = (id: string) => `npx @react-ui-os/cli add ${id}`;
+const installCommand = (id: string) => `npx @kumo-group/os-ui-cli add ${id}`;
 
 // Link each card to its source folder so people can read an app before they
 // copy it in. The built-in registry lives in this repo.
-const repoTree = "https://github.com/saschb2b/react-ui-os/tree/main";
+const repoTree = "https://github.com/kumo-group/kumo-os-ui/tree/main";
 
 const categories = Array.from(
   new Set(items.map((i) => i.category).filter((c): c is string => Boolean(c))),

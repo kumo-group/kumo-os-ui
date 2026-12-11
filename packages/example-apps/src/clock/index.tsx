@@ -1,10 +1,10 @@
 "use client";
 
 import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import type { App } from "@react-ui-os/core";
-import { useTheme } from "@react-ui-os/desktop";
-import { ClockIcon } from "@react-ui-os/icons";
-import { ClockFluentIcon } from "@react-ui-os/icons";
+import type { App } from "@kumo-group/os-ui-core";
+import { useTheme } from "@kumo-group/os-ui-desktop";
+import { ClockIcon } from "@kumo-group/os-ui-icons";
+import { ClockFluentIcon } from "@kumo-group/os-ui-icons";
 import { WorldClock } from "./WorldClock";
 import { Stopwatch } from "./Stopwatch";
 import { Timer } from "./Timer";

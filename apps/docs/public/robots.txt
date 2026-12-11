@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://saschb2b.github.io/react-ui-os/sitemap-index.xml
+Sitemap: https://github.com/kumo-group/kumo-os-ui#readme/sitemap-index.xml

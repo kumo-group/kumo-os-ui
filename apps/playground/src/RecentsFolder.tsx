@@ -3,7 +3,7 @@ import {
   FileExplorer,
   useDesktopContext,
   type ExplorerItem,
-} from "@react-ui-os/desktop";
+} from "@kumo-group/os-ui-desktop";
 import {
   deleteRecent,
   listRecents,

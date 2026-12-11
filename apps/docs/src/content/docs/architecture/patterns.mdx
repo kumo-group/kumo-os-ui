@@ -37,7 +37,7 @@ Several systems need to be triggerable from any code (a fetch handler, an effect
 | HUD            | `showHud({ title, ... })`        | `<HudOverlay>`                                  |
 | Quick settings | `registerQuickSetting({ ... })`  | `<QuickSettings>`                               |
 
-This is how a deep fetch handler can `notify({ title: "Saved" })` without anyone threading a dispatcher down. Stores live in `@react-ui-os/core` so they have no React dependency; the components that paint them live in `@react-ui-os/desktop`.
+This is how a deep fetch handler can `notify({ title: "Saved" })` without anyone threading a dispatcher down. Stores live in `@kumo-group/os-ui-core` so they have no React dependency; the components that paint them live in `@kumo-group/os-ui-desktop`.
 
 When you add a system-wide feature, reach for this pattern before reaching for a new context provider. Reserve providers for state that genuinely belongs to a subtree (the `Window`'s drag state, for example).
 
@@ -71,9 +71,9 @@ If you reach for depth 3 features on the most common path, the API is undersized
 
 ## What goes in `core` vs `desktop` vs themes
 
-- `@react-ui-os/core`: types, hooks, the window-manager reducer, the storage adapter, the settings applier, vanilla stores (notifications). No JSX outside the provider. No browser globals at module load. No theme assumptions.
-- `@react-ui-os/desktop`: the components. Depends on `core` for types and hooks, never on a specific theme. Every visual decision comes from `useTheme()`.
-- `@react-ui-os/theme-*`: pure data. Depends on `core` for types only.
+- `@kumo-group/os-ui-core`: types, hooks, the window-manager reducer, the storage adapter, the settings applier, vanilla stores (notifications). No JSX outside the provider. No browser globals at module load. No theme assumptions.
+- `@kumo-group/os-ui-desktop`: the components. Depends on `core` for types and hooks, never on a specific theme. Every visual decision comes from `useTheme()`.
+- `@kumo-group/os-ui-theme-*`: pure data. Depends on `core` for types only.
 
 A theme that can't express a token a component needs means the contract is undersized, not the theme.
 

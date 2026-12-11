@@ -1,8 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import type { App, OsTheme, StorageAdapter } from "@react-ui-os/core";
-import { WindowManagerProvider } from "@react-ui-os/core";
+import type { App, OsTheme, StorageAdapter } from "@kumo-group/os-ui-core";
+import { WindowManagerProvider } from "@kumo-group/os-ui-core";
 import { DesktopContextProvider } from "./desktop-context";
 import { StyleInjector } from "./style-injector";
 

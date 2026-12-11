@@ -1,4 +1,4 @@
-import type { OsTheme } from "@react-ui-os/core";
+import type { OsTheme } from "@kumo-group/os-ui-core";
 
 const IDENT = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
 
@@ -44,9 +44,9 @@ export function exportIdentifier(id: string): string {
  */
 export function serializeTheme(theme: OsTheme): string {
   const name = exportIdentifier(theme.id);
-  return `import type { OsTheme } from "@react-ui-os/core";
+  return `import type { OsTheme } from "@kumo-group/os-ui-core";
 
-// Generated with the react-ui-os theme editor.
+// Generated with the kumo-os-ui theme editor.
 // Themes do not bundle assets: serve a wallpaper from your app's public/
 // folder and set wallpaper.src to its URL.
 //

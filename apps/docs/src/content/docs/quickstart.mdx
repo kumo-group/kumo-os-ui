@@ -14,7 +14,7 @@ See [Installation](/installation/) for package manager tabs.
 ## 2. Register three apps
 
 ```tsx title="src/apps.tsx"
-import type { App } from "@react-ui-os/core";
+import type { App } from "@kumo-group/os-ui-core";
 
 function Notes() {
   return (
@@ -48,8 +48,8 @@ export const apps: App[] = [
 ## 3. Mount the desktop
 
 ```tsx title="src/App.tsx"
-import { Desktop } from "@react-ui-os/desktop";
-import { macosTheme } from "@react-ui-os/theme-macos";
+import { Desktop } from "@kumo-group/os-ui-desktop";
+import { macosTheme } from "@kumo-group/os-ui-theme-macos";
 import { apps } from "./apps";
 
 export default function App() {

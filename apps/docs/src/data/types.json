@@ -2,7 +2,7 @@
   "types": {
     "App": {
       "name": "App",
-      "package": "@react-ui-os/core",
+      "package": "@kumo-group/os-ui-core",
       "sourceFile": "packages/core/src/types.ts",
       "kind": "interface",
       "description": "Public face of an app installed in the desktop.\n\nApps are the central registry: a single object describing one of these is\npicked up by the dock, the menu bar, Spotlight, keyboard shortcuts, and any\nother surface that knows how to look at the app list. Contributing to one\nplace contributes to all of them.",
@@ -71,7 +71,7 @@
     },
     "AppContentProps": {
       "name": "AppContentProps",
-      "package": "@react-ui-os/core",
+      "package": "@kumo-group/os-ui-core",
       "sourceFile": "packages/core/src/types.ts",
       "kind": "interface",
       "fields": [
@@ -90,7 +90,7 @@
     },
     "OsTheme": {
       "name": "OsTheme",
-      "package": "@react-ui-os/core",
+      "package": "@kumo-group/os-ui-core",
       "sourceFile": "packages/core/src/types.ts",
       "kind": "interface",
       "fields": [
@@ -170,7 +170,7 @@
     },
     "OsThemePalette": {
       "name": "OsThemePalette",
-      "package": "@react-ui-os/core",
+      "package": "@kumo-group/os-ui-core",
       "sourceFile": "packages/core/src/types.ts",
       "kind": "interface",
       "fields": [
@@ -214,7 +214,7 @@
     },
     "OsThemeShape": {
       "name": "OsThemeShape",
-      "package": "@react-ui-os/core",
+      "package": "@kumo-group/os-ui-core",
       "sourceFile": "packages/core/src/types.ts",
       "kind": "interface",
       "fields": [
@@ -238,7 +238,7 @@
     },
     "OsThemeMotion": {
       "name": "OsThemeMotion",
-      "package": "@react-ui-os/core",
+      "package": "@kumo-group/os-ui-core",
       "sourceFile": "packages/core/src/types.ts",
       "kind": "interface",
       "fields": [
@@ -327,7 +327,7 @@
     },
     "OsThemeBlur": {
       "name": "OsThemeBlur",
-      "package": "@react-ui-os/core",
+      "package": "@kumo-group/os-ui-core",
       "sourceFile": "packages/core/src/types.ts",
       "kind": "interface",
       "fields": [
@@ -347,7 +347,7 @@
     },
     "OsThemeWallpaper": {
       "name": "OsThemeWallpaper",
-      "package": "@react-ui-os/core",
+      "package": "@kumo-group/os-ui-core",
       "sourceFile": "packages/core/src/types.ts",
       "kind": "interface",
       "fields": [
@@ -373,7 +373,7 @@
     },
     "OsThemeChrome": {
       "name": "OsThemeChrome",
-      "package": "@react-ui-os/core",
+      "package": "@kumo-group/os-ui-core",
       "sourceFile": "packages/core/src/types.ts",
       "kind": "interface",
       "fields": [
@@ -554,14 +554,14 @@
     },
     "CustomizableField": {
       "name": "CustomizableField",
-      "package": "@react-ui-os/core",
+      "package": "@kumo-group/os-ui-core",
       "sourceFile": "packages/core/src/types.ts",
       "kind": "alias",
       "aliasOf": "| ColorFromPaletteField\n  | ImagePickField\n  | RangeField\n  | SelectField\n  | ToggleField"
     },
     "ColorFromPaletteField": {
       "name": "ColorFromPaletteField",
-      "package": "@react-ui-os/core",
+      "package": "@kumo-group/os-ui-core",
       "sourceFile": "packages/core/src/types.ts",
       "kind": "interface",
       "fields": [
@@ -580,7 +580,7 @@
     },
     "RangeField": {
       "name": "RangeField",
-      "package": "@react-ui-os/core",
+      "package": "@kumo-group/os-ui-core",
       "sourceFile": "packages/core/src/types.ts",
       "kind": "interface",
       "fields": [
@@ -614,7 +614,7 @@
     },
     "SelectField": {
       "name": "SelectField",
-      "package": "@react-ui-os/core",
+      "package": "@kumo-group/os-ui-core",
       "sourceFile": "packages/core/src/types.ts",
       "kind": "interface",
       "fields": [
@@ -632,7 +632,7 @@
     },
     "ToggleField": {
       "name": "ToggleField",
-      "package": "@react-ui-os/core",
+      "package": "@kumo-group/os-ui-core",
       "sourceFile": "packages/core/src/types.ts",
       "kind": "interface",
       "fields": [
@@ -645,7 +645,7 @@
     },
     "ImagePickField": {
       "name": "ImagePickField",
-      "package": "@react-ui-os/core",
+      "package": "@kumo-group/os-ui-core",
       "sourceFile": "packages/core/src/types.ts",
       "kind": "interface",
       "fields": [
@@ -663,7 +663,7 @@
     },
     "StorageAdapter": {
       "name": "StorageAdapter",
-      "package": "@react-ui-os/core",
+      "package": "@kumo-group/os-ui-core",
       "sourceFile": "packages/core/src/storage/types.ts",
       "kind": "interface",
       "description": "Abstract storage backend. The library ships a localStorage adapter and\naccepts custom ones for products that want server-side persistence or\ncross-device sync.",
@@ -693,7 +693,7 @@
     },
     "SpotlightResult": {
       "name": "SpotlightResult",
-      "package": "@react-ui-os/desktop",
+      "package": "@kumo-group/os-ui-desktop",
       "sourceFile": "packages/desktop/src/spotlight-sources.ts",
       "kind": "interface",
       "description": "One result row contributed by a Spotlight source. Sources are how features\noutside the apps registry and the system-window registry surface in the\nCmd-K palette: recently opened docs pages, presets, downloads, bookmarks,\nor anything else the consumer wants to make findable.",
@@ -744,7 +744,7 @@
     },
     "SpotlightSource": {
       "name": "SpotlightSource",
-      "package": "@react-ui-os/desktop",
+      "package": "@kumo-group/os-ui-desktop",
       "sourceFile": "packages/desktop/src/spotlight-sources.ts",
       "kind": "alias",
       "description": "A Spotlight source returns the current set of results for a given query.\nReceives the raw query string (lowercased, trimmed) and returns the rows\nto merge into the Spotlight panel. Returning an empty array when the\nquery doesn't apply is the convention.",
@@ -752,7 +752,7 @@
     },
     "RecentItem": {
       "name": "RecentItem",
-      "package": "@react-ui-os/desktop",
+      "package": "@kumo-group/os-ui-desktop",
       "sourceFile": "packages/desktop/src/recents.ts",
       "kind": "interface",
       "description": "One row in the Start menu's \"Recent\" section. Windows 11's redesigned Start\nrenames \"Recommended\" to \"Recent\" and fills it with recently installed apps\nand recently used files. The apps half comes from the window manager's own\nrecency; these sources contribute the files half: notes, documents,\ndownloads, presets, whatever the consumer's apps touch and persist.\nSource: https://blogs.windows.com/windows-insider/2026/05/15/improving-windows-quality-making-taskbar-and-start-more-personal/",
@@ -803,7 +803,7 @@
     },
     "RecentsSource": {
       "name": "RecentsSource",
-      "package": "@react-ui-os/desktop",
+      "package": "@kumo-group/os-ui-desktop",
       "sourceFile": "packages/desktop/src/recents.ts",
       "kind": "alias",
       "description": "A recents source returns its current items each time the Start menu opens.\nRead your own store inside the function so the rows are always fresh; the\nregistry never caches results.",

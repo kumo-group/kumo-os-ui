@@ -1,18 +1,18 @@
 {
-  "name": "@react-ui-os/cli",
-  "version": "0.0.0",
-  "private": true,
-  "description": "CLI that copies react-ui-os apps from a registry into your codebase, so you own the files.",
+  "name": "@kumo-group/os-ui-cli",
+  "version": "0.1.0",
+  "private": false,
+  "description": "CLI that copies kumo-os-ui apps from a registry into your codebase, so you own the files.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/saschb2b/react-ui-os.git",
+    "url": "git+https://github.com/kumo-group/kumo-os-ui.git",
     "directory": "packages/cli"
   },
-  "homepage": "https://saschb2b.github.io/react-ui-os",
+  "homepage": "https://github.com/kumo-group/kumo-os-ui#readme",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "react-ui-os": "./dist/index.js"
+    "kumo-os-ui": "./dist/index.js"
   },
   "engines": {
     "node": ">=18"
@@ -32,5 +32,9 @@
     "tsup": "^8.5.1",
     "typescript": "^6.0.0",
     "vitest": "^3.0.0"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   }
 }

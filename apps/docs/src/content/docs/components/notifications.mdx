@@ -24,12 +24,12 @@ The library ships a complete notification subsystem. `notify({ title, body, ... 
 ## Import
 
 ```tsx
-import { notify } from "@react-ui-os/core";
+import { notify } from "@kumo-group/os-ui-core";
 import {
   NotificationToasts,
   NotificationCenter,
   NOTIFICATION_CENTER_TOGGLE_EVENT,
-} from "@react-ui-os/desktop";
+} from "@kumo-group/os-ui-desktop";
 ```
 
 `<Desktop>` mounts `<NotificationToasts />` and `<NotificationCenter />` for you. You only import them explicitly when composing your own layout with `<DesktopProvider>`.
@@ -91,7 +91,7 @@ import {
   removeNotification, // remove from history too
   clearAllNotifications, // empty everything
   markAllNotificationsRead, // clear badges without removing rows
-} from "@react-ui-os/core";
+} from "@kumo-group/os-ui-core";
 ```
 
 `dismissNotification(id)` fires the item's `onDismiss` callback once. `removeNotification(id)` deletes the row without firing `onDismiss` if it was already dismissed.
@@ -101,7 +101,7 @@ import {
 `useNotifications()` exposes the full snapshot, useful for custom menu-bar items or in-app inboxes.
 
 ```tsx
-import { useNotifications } from "@react-ui-os/core";
+import { useNotifications } from "@kumo-group/os-ui-core";
 
 function HeaderBadge() {
   const { unreadCount } = useNotifications();
@@ -117,7 +117,7 @@ Click the menu-bar clock. The center toggles open and marks every visible item r
 To trigger it from a custom button:
 
 ```ts
-import { NOTIFICATION_CENTER_TOGGLE_EVENT } from "@react-ui-os/desktop";
+import { NOTIFICATION_CENTER_TOGGLE_EVENT } from "@kumo-group/os-ui-desktop";
 
 window.dispatchEvent(new CustomEvent(NOTIFICATION_CENTER_TOGGLE_EVENT));
 ```

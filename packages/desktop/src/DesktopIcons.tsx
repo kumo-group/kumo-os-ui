@@ -8,7 +8,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
 } from "react";
-import { useWindowManager } from "@react-ui-os/core";
+import { useWindowManager } from "@kumo-group/os-ui-core";
 import { openContextMenu } from "./context-menu";
 import { useApps, useDesktopContext, useTheme } from "./desktop-context";
 import { FolderSvg } from "./folder-svg";

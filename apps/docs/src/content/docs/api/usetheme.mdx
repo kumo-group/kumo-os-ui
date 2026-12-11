@@ -10,7 +10,7 @@ sidebar:
 ## Import
 
 ```tsx
-import { useTheme } from "@react-ui-os/desktop";
+import { useTheme } from "@kumo-group/os-ui-desktop";
 ```
 
 ## Returns
@@ -63,7 +63,7 @@ function AccentSwatch() {
 If you specifically need the **base** theme (before user prefs are layered on), say, to enumerate the original `customizable` options regardless of overrides, use `useBaseTheme()`:
 
 ```tsx
-import { useBaseTheme } from "@react-ui-os/desktop";
+import { useBaseTheme } from "@kumo-group/os-ui-desktop";
 
 const base = useBaseTheme();
 console.log(Object.keys(base.customizable ?? {}));

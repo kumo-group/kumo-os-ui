@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { OpenWindow } from "@react-ui-os/core";
+import type { OpenWindow } from "@kumo-group/os-ui-core";
 import { planShowDesktop } from "../src/util/show-desktop";
 
 function win(id: string, workspaceId: string, state: OpenWindow["state"]): OpenWindow {

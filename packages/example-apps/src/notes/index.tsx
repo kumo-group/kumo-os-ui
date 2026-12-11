@@ -2,10 +2,10 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ComponentRef, CSSProperties, KeyboardEvent } from "react";
-import type { App } from "@react-ui-os/core";
-import { useApp, useDesktopContext, useTheme } from "@react-ui-os/desktop";
-import { NotesIcon } from "@react-ui-os/icons";
-import { NotesFluentIcon } from "@react-ui-os/icons";
+import type { App } from "@kumo-group/os-ui-core";
+import { useApp, useDesktopContext, useTheme } from "@kumo-group/os-ui-desktop";
+import { NotesIcon } from "@kumo-group/os-ui-icons";
+import { NotesFluentIcon } from "@kumo-group/os-ui-icons";
 import {
   createNote,
   deleteNote,

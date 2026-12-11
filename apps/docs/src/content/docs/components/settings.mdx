@@ -17,7 +17,7 @@ import LivePreview from "~/components/LivePreview.astro";
 ## Import
 
 ```tsx
-import { Settings } from "@react-ui-os/desktop";
+import { Settings } from "@kumo-group/os-ui-desktop";
 ```
 
 In normal use you never instantiate `<Settings>` directly. The library registers it as a system window automatically; opening it goes through the window manager.
@@ -56,7 +56,7 @@ Both write through `useSettings()` so any subscriber (the desktop itself, the do
 ## Programmatic access
 
 ```tsx
-import { useSettings } from "@react-ui-os/desktop";
+import { useSettings } from "@kumo-group/os-ui-desktop";
 
 function MyCustomToolbar() {
   const { schema, prefs, setPref, resetAll } = useSettings();

@@ -37,104 +37,104 @@ const targets = [
   {
     name: "App",
     sourceFile: "packages/core/src/types.ts",
-    package: "@react-ui-os/core",
+    package: "@kumo-group/os-ui-core",
   },
   {
     name: "AppContentProps",
     sourceFile: "packages/core/src/types.ts",
-    package: "@react-ui-os/core",
+    package: "@kumo-group/os-ui-core",
   },
   {
     name: "OsTheme",
     sourceFile: "packages/core/src/types.ts",
-    package: "@react-ui-os/core",
+    package: "@kumo-group/os-ui-core",
   },
   {
     name: "OsThemePalette",
     sourceFile: "packages/core/src/types.ts",
-    package: "@react-ui-os/core",
+    package: "@kumo-group/os-ui-core",
   },
   {
     name: "OsThemeShape",
     sourceFile: "packages/core/src/types.ts",
-    package: "@react-ui-os/core",
+    package: "@kumo-group/os-ui-core",
   },
   {
     name: "OsThemeMotion",
     sourceFile: "packages/core/src/types.ts",
-    package: "@react-ui-os/core",
+    package: "@kumo-group/os-ui-core",
   },
   {
     name: "OsThemeBlur",
     sourceFile: "packages/core/src/types.ts",
-    package: "@react-ui-os/core",
+    package: "@kumo-group/os-ui-core",
   },
   {
     name: "OsThemeWallpaper",
     sourceFile: "packages/core/src/types.ts",
-    package: "@react-ui-os/core",
+    package: "@kumo-group/os-ui-core",
   },
   {
     name: "OsThemeChrome",
     sourceFile: "packages/core/src/types.ts",
-    package: "@react-ui-os/core",
+    package: "@kumo-group/os-ui-core",
   },
   {
     name: "CustomizableField",
     sourceFile: "packages/core/src/types.ts",
-    package: "@react-ui-os/core",
+    package: "@kumo-group/os-ui-core",
   },
   {
     name: "ColorFromPaletteField",
     sourceFile: "packages/core/src/types.ts",
-    package: "@react-ui-os/core",
+    package: "@kumo-group/os-ui-core",
   },
   {
     name: "RangeField",
     sourceFile: "packages/core/src/types.ts",
-    package: "@react-ui-os/core",
+    package: "@kumo-group/os-ui-core",
   },
   {
     name: "SelectField",
     sourceFile: "packages/core/src/types.ts",
-    package: "@react-ui-os/core",
+    package: "@kumo-group/os-ui-core",
   },
   {
     name: "ToggleField",
     sourceFile: "packages/core/src/types.ts",
-    package: "@react-ui-os/core",
+    package: "@kumo-group/os-ui-core",
   },
   {
     name: "ImagePickField",
     sourceFile: "packages/core/src/types.ts",
-    package: "@react-ui-os/core",
+    package: "@kumo-group/os-ui-core",
   },
   // Storage adapter
   {
     name: "StorageAdapter",
     sourceFile: "packages/core/src/storage/types.ts",
-    package: "@react-ui-os/core",
+    package: "@kumo-group/os-ui-core",
   },
   // Desktop primitives
   {
     name: "SpotlightResult",
     sourceFile: "packages/desktop/src/spotlight-sources.ts",
-    package: "@react-ui-os/desktop",
+    package: "@kumo-group/os-ui-desktop",
   },
   {
     name: "SpotlightSource",
     sourceFile: "packages/desktop/src/spotlight-sources.ts",
-    package: "@react-ui-os/desktop",
+    package: "@kumo-group/os-ui-desktop",
   },
   {
     name: "RecentItem",
     sourceFile: "packages/desktop/src/recents.ts",
-    package: "@react-ui-os/desktop",
+    package: "@kumo-group/os-ui-desktop",
   },
   {
     name: "RecentsSource",
     sourceFile: "packages/desktop/src/recents.ts",
-    package: "@react-ui-os/desktop",
+    package: "@kumo-group/os-ui-desktop",
   },
 ];
 

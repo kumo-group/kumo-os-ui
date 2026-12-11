@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { useWindowManager } from "@react-ui-os/core";
+import { useWindowManager } from "@kumo-group/os-ui-core";
 import {
   nextCascadeIndex,
   pickInitialBounds,
   registerQuickSetting,
   useApps,
   useTheme,
-} from "@react-ui-os/desktop";
+} from "@kumo-group/os-ui-desktop";
 
 const I = 16;
 

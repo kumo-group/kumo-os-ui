@@ -1,14 +1,14 @@
 {
-  "name": "@react-ui-os/core",
-  "version": "0.0.0",
-  "private": true,
-  "description": "Pure logic and types for react-ui-os: the window manager, storage adapters, settings, and the notification store.",
+  "name": "@kumo-group/os-ui-core",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Pure logic and types for kumo-os-ui: the window manager, storage adapters, settings, and the notification store.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/saschb2b/react-ui-os.git",
+    "url": "git+https://github.com/kumo-group/kumo-os-ui.git",
     "directory": "packages/core"
   },
-  "homepage": "https://saschb2b.github.io/react-ui-os",
+  "homepage": "https://github.com/kumo-group/kumo-os-ui#readme",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -91,5 +91,9 @@
     "react": "^19.0.0",
     "typescript": "^6.0.0",
     "vitest": "^3.0.0"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   }
 }

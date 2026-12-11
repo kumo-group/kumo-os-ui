@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
-import type { OsTheme } from "@react-ui-os/core";
-import { Desktop } from "@react-ui-os/desktop";
-import { notify, useWindowManager } from "@react-ui-os/core";
-import type { WindowPayload } from "@react-ui-os/core";
+import type { OsTheme } from "@kumo-group/os-ui-core";
+import { Desktop } from "@kumo-group/os-ui-desktop";
+import { notify, useWindowManager } from "@kumo-group/os-ui-core";
+import type { WindowPayload } from "@kumo-group/os-ui-core";
 import {
   buildDemoTheme,
   isThemeChoice,
   persistThemeChoice,
   readInitialThemeChoice,
   type DemoThemeChoice,
-} from "@react-ui-os/demo";
+} from "@kumo-group/os-ui-demo";
 import { docsApps } from "./apps";
 import {
   NOTIFICATION_CENTER_TOGGLE_EVENT,
@@ -17,14 +17,14 @@ import {
   pickInitialBounds,
   useApps,
   useTheme,
-} from "@react-ui-os/desktop";
+} from "@kumo-group/os-ui-desktop";
 import { DocsSpotlightSource } from "./DocsSpotlightSource";
 import { StartRecents } from "./StartRecents";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 import { UbuntuQuickSettings } from "./UbuntuQuickSettings";
 
-// The docs serves its public/ under the /react-ui-os/ deploy base. The apps,
-// per-theme icons, and theme builder all come from the shared @react-ui-os/demo
+// The docs serves its public/ under the /kumo-os-ui/ deploy base. The apps,
+// per-theme icons, and theme builder all come from the shared @kumo-group/os-ui-demo
 // config so this embed and the playground cannot drift.
 const ASSET_BASE = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
@@ -141,7 +141,7 @@ function DemoActivator() {
           ];
           window.localStorage.setItem("rui-os:recents", JSON.stringify(items));
           window.dispatchEvent(
-            new CustomEvent("react-ui-os:storage-changed", {
+            new CustomEvent("kumo-os-ui:storage-changed", {
               detail: { key: "recents" },
             }),
           );

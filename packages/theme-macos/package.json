@@ -1,14 +1,14 @@
 {
-  "name": "@react-ui-os/theme-macos",
-  "version": "0.0.0",
-  "private": true,
-  "description": "macOS theme for react-ui-os: traffic lights, floating dock with fisheye, translucent menu bar.",
+  "name": "@kumo-group/os-ui-theme-macos",
+  "version": "0.1.0",
+  "private": false,
+  "description": "macOS theme for kumo-os-ui: traffic lights, floating dock with fisheye, translucent menu bar.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/saschb2b/react-ui-os.git",
+    "url": "git+https://github.com/kumo-group/kumo-os-ui.git",
     "directory": "packages/theme-macos"
   },
-  "homepage": "https://saschb2b.github.io/react-ui-os",
+  "homepage": "https://github.com/kumo-group/kumo-os-ui#readme",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -40,11 +40,15 @@
     "test": "vitest run"
   },
   "peerDependencies": {
-    "@react-ui-os/core": "workspace:*"
+    "@kumo-group/os-ui-core": "workspace:*"
   },
   "devDependencies": {
-    "@react-ui-os/core": "workspace:*",
+    "@kumo-group/os-ui-core": "workspace:*",
     "typescript": "^6.0.0",
     "vitest": "^3.0.0"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   }
 }

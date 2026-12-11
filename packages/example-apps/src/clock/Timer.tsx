@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { notify } from "@react-ui-os/core";
-import { useTheme } from "@react-ui-os/desktop";
+import { notify } from "@kumo-group/os-ui-core";
+import { useTheme } from "@kumo-group/os-ui-desktop";
 import { formatCountdown } from "./format";
-import { ClockIcon } from "@react-ui-os/icons";
+import { ClockIcon } from "@kumo-group/os-ui-icons";
 
 /**
  * Timer tab modeled on the iOS Clock timer.

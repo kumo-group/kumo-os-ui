@@ -1,4 +1,4 @@
-import type { OsTheme } from "@react-ui-os/core";
+import type { OsTheme } from "@kumo-group/os-ui-core";
 import { getViewportMode, type ViewportMode } from "./viewport-mode";
 
 /**

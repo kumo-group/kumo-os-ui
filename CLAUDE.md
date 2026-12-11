@@ -1,4 +1,4 @@
-# react-ui-os
+# kumo-os-ui
 
 A React component library that ships a working OS-style desktop. Apps are data; themes are token bags; the library does the composition. This document is the architecture reference for anyone (human or AI agent) extending the library.
 
@@ -46,7 +46,7 @@ apps/
   docs/                          # Astro Starlight docs site
   playground/                    # Vite + React 19 dev playground
 packages/
-  core/                          # @react-ui-os/core (pure logic + types)
+  core/                          # @kumo-group/os-ui-core (pure logic + types)
     src/
       types.ts                   # App, OsTheme, AppContentProps, etc.
       window-manager/            # reducer + context + hooks
@@ -54,7 +54,7 @@ packages/
       settings/                  # applyPrefs / getPath / setPath
       index.ts                   # public barrel
     tests/
-  desktop/                       # @react-ui-os/desktop (components)
+  desktop/                       # @kumo-group/os-ui-desktop (components)
     src/
       Desktop.tsx                # one-line API
       DesktopProvider.tsx        # lift-the-hood mode
@@ -88,13 +88,13 @@ packages/
       primitives/                # Slider, Toggle
       util/
       index.ts
-  theme-macos/                 # @react-ui-os/theme-macos (macOS clone)
-  theme-windows/                 # @react-ui-os/theme-windows (Windows clone: caption buttons, taskbar)
-  theme-ubuntu/                  # @react-ui-os/theme-ubuntu (Ubuntu/GNOME clone: top bar + left dock)
-  icons/                         # @react-ui-os/icons (license-vetted app icon components: line + fluent styles)
-  example-apps/                  # @react-ui-os/example-apps (ready-made demo app registry)
-  demo/                          # @react-ui-os/demo (internal source-only demo scene shared by playground + docs)
-  cli/                           # @react-ui-os/cli (copies registry apps into a consumer codebase)
+  theme-macos/                 # @kumo-group/os-ui-theme-macos (macOS clone)
+  theme-windows/                 # @kumo-group/os-ui-theme-windows (Windows clone: caption buttons, taskbar)
+  theme-ubuntu/                  # @kumo-group/os-ui-theme-ubuntu (Ubuntu/GNOME clone: top bar + left dock)
+  icons/                         # @kumo-group/os-ui-icons (license-vetted app icon components: line + fluent styles)
+  example-apps/                  # @kumo-group/os-ui-example-apps (ready-made demo app registry)
+  demo/                          # @kumo-group/os-ui-demo (internal source-only demo scene shared by playground + docs)
+  cli/                           # @kumo-group/os-ui-cli (copies registry apps into a consumer codebase)
 tooling/
   react-compiler-esbuild.mjs     # runs babel-plugin-react-compiler inside the tsup builds
 .github/workflows/
@@ -145,7 +145,7 @@ interface OsTheme {
 }
 ```
 
-Themes are pure data. They depend on `@react-ui-os/core` for types only, never on `@react-ui-os/desktop`. `chrome` is the structural lever (SaaS dock-on-left, retro Windows controls, hidden dock). `customizable` declares which tokens the end user may tweak via the Settings system window.
+Themes are pure data. They depend on `@kumo-group/os-ui-core` for types only, never on `@kumo-group/os-ui-desktop`. `chrome` is the structural lever (SaaS dock-on-left, retro Windows controls, hidden dock). `customizable` declares which tokens the end user may tweak via the Settings system window.
 
 ### `WindowPayload`
 
@@ -247,7 +247,7 @@ Keyboard: `Ctrl + Alt + ←/→` switch; `Ctrl + Alt + Shift + ←/→` bring th
 
 ## Package boundaries
 
-- `core` is **pure logic + types**. No JSX outside the window-manager context provider. Never imports `@react-ui-os/desktop`.
+- `core` is **pure logic + types**. No JSX outside the window-manager context provider. Never imports `@kumo-group/os-ui-desktop`.
 - `desktop` is **components only**. Depends on `core` for types, hooks, and the WindowManagerProvider. Never imports a specific theme.
 - Themes depend on `core` for types only.
 
@@ -371,7 +371,7 @@ The current baseline is good; keep it. The point of these rules is to stop regre
 - Public API barrels live at the package's `src/index.ts`.
 - Type-only exports use `export type { … }`.
 - `"use client"` directive at the top of every file that uses hooks or DOM APIs. esbuild strips the directive when bundling, so each tsup config restores it with `banner: { js: '"use client";' }` on every bundle that contains hooks or context (core splits its build so the pure `storage` and `settings` entries stay directive-free and server-importable).
-- Packaging: every published package ships dual ESM + CJS with per-condition types (`.d.ts` under `import`, `.d.cts` under `require`), `sideEffects: false`, and `description` / `repository` / `homepage` metadata. `@react-ui-os/core` is a peerDependency (plus a `workspace:*` devDependency) of desktop, the themes, and example-apps, never a regular dependency: the window-manager context and the module-level stores are singletons, and a duplicated core would split them.
+- Packaging: every published package ships dual ESM + CJS with per-condition types (`.d.ts` under `import`, `.d.cts` under `require`), `sideEffects: false`, and `description` / `repository` / `homepage` metadata. `@kumo-group/os-ui-core` is a peerDependency (plus a `workspace:*` devDependency) of desktop, the themes, and example-apps, never a regular dependency: the window-manager context and the module-level stores are singletons, and a duplicated core would split them.
 - Component files are `PascalCase.tsx`. Hook files, types, and pure utilities are `kebab-case.ts(x)`.
 - Tests live in `tests/` next to `src/`, mirroring the structure. Vitest with `environment: "node"` for pure logic.
 - SSR-safety: any `window` / `document` access must be guarded (`typeof window === "undefined"` check). The library should mount cleanly in Next.js, Remix, Astro islands, and Vite-SSR.

@@ -1,11 +1,11 @@
 import { useMemo, useState } from "react";
-import type { App as OsApp, OsTheme } from "@react-ui-os/core";
+import type { App as OsApp, OsTheme } from "@kumo-group/os-ui-core";
 import {
   Desktop,
   registerSystemWindow,
   useDesktopContext,
   useTheme,
-} from "@react-ui-os/desktop";
+} from "@kumo-group/os-ui-desktop";
 import {
   applyDemoIcons,
   applyDemoSettingsIcon,
@@ -14,8 +14,8 @@ import {
   persistThemeChoice,
   readInitialThemeChoice,
   type DemoThemeChoice,
-} from "@react-ui-os/demo";
-import { exampleApps, HelloFluentIcon } from "@react-ui-os/example-apps";
+} from "@kumo-group/os-ui-demo";
+import { exampleApps, HelloFluentIcon } from "@kumo-group/os-ui-example-apps";
 import { addRecent, hasRecents } from "./recents";
 import { RecentsFolder } from "./RecentsFolder";
 import { RecentsIcon } from "./RecentsIcon";
@@ -24,7 +24,7 @@ import { ThemeSwitcher } from "./ThemeSwitcher";
 import { UbuntuQuickSettings } from "./UbuntuQuickSettings";
 
 // The apps, per-theme icons, theme builder, and Settings icons all come from
-// the shared @react-ui-os/demo config so the playground and the docs embed
+// the shared @kumo-group/os-ui-demo config so the playground and the docs embed
 // stay in sync. "/" is the playground's asset base (it serves public/ at root).
 const ASSET_BASE = "/";
 

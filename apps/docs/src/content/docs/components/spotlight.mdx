@@ -34,7 +34,7 @@ It carries the Windows Start personalization controls (Insider builds, May 2026)
 ## Import
 
 ```tsx
-import { Launcher, useLauncher, SPOTLIGHT_OPEN_EVENT } from "@react-ui-os/desktop";
+import { Launcher, useLauncher, SPOTLIGHT_OPEN_EVENT } from "@kumo-group/os-ui-desktop";
 ```
 
 `<Launcher>` is mounted by the default `<Desktop>`. `<Spotlight>` is still exported as a back-compat alias of `<Launcher>`.
@@ -59,12 +59,12 @@ Activating an App or System result calls `openWindow(...)`, the same primitive a
 
 ## Adding your own results
 
-**Use `registerSystemWindow(...)`** when activating the result should open a window managed by react-ui-os. Settings is the canonical example.
+**Use `registerSystemWindow(...)`** when activating the result should open a window managed by kumo-os-ui. Settings is the canonical example.
 
 **Use [`registerSpotlightSource(...)`](/api/registerspotlightsource/)** when activating should do something else: navigate to a docs page, open a URL, dispatch an event. A source is `(query) => SpotlightResult[]`, and each result owns its `onActivate`. Sources feed every presentation, not just Spotlight.
 
 ```tsx
-import { registerSpotlightSource } from "@react-ui-os/desktop";
+import { registerSpotlightSource } from "@kumo-group/os-ui-desktop";
 
 useEffect(() => {
   return registerSpotlightSource("bookmarks", (query) => {
@@ -87,7 +87,7 @@ useEffect(() => {
 When the three presentations do not fit, build your own face on the same brain. `useLauncher()` returns the open state, the query, the merged and filtered `results`, the selection, and `activate` / `moveSelection` / `close`. It also owns the Cmd-K toggle and the open event, so a custom launcher gets those for free. Render it at [depth 2](/architecture/patterns/#the-three-depths) in place of `<Launcher>`.
 
 ```tsx
-import { useLauncher } from "@react-ui-os/desktop";
+import { useLauncher } from "@kumo-group/os-ui-desktop";
 
 function MyLauncher() {
   const { open, query, setQuery, results, activate, close } = useLauncher();

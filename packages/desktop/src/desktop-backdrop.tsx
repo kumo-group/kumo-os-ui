@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useWindowManager } from "@react-ui-os/core";
+import { useWindowManager } from "@kumo-group/os-ui-core";
 import { useApps, useTheme } from "./desktop-context";
 import {
   closeContextMenu,

@@ -1,11 +1,11 @@
-# @react-ui-os/theme-windows
+# @kumo-group/os-ui-theme-windows
 
 The Windows 11 theme: caption buttons, a full-width bottom taskbar with the
 Start menu, Mica surfaces, Fluent shape and motion, light and dark appearances.
 
 ```tsx
-import { Desktop } from "@react-ui-os/desktop";
-import { createWindowsTheme } from "@react-ui-os/theme-windows";
+import { Desktop } from "@kumo-group/os-ui-desktop";
+import { createWindowsTheme } from "@kumo-group/os-ui-theme-windows";
 
 const theme = createWindowsTheme({
   wallpaperSrc: "/wallpapers/bloom-light.jpg",
@@ -26,5 +26,5 @@ Themes do not bundle assets; you supply the wallpaper paths.
 The `customizable` block mirrors Windows Settings > Personalization: taskbar
 alignment, position, button sizing and combining, auto-hide, and the Start
 menu size and section toggles. A theme is pure data (`OsTheme` from
-`@react-ui-os/core`); values are sourced from the Windows 11 design
+`@kumo-group/os-ui-core`); values are sourced from the Windows 11 design
 guidelines, cited in the code.

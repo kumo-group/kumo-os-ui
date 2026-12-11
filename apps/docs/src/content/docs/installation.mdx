@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: Install react-ui-os and render your first desktop.
+description: Install kumo-os-ui and render your first desktop.
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components";
@@ -17,21 +17,21 @@ import { Tabs, TabItem } from "@astrojs/starlight/components";
   <TabItem label="pnpm">
 
 ```bash
-pnpm add @react-ui-os/core @react-ui-os/desktop @react-ui-os/theme-macos
+pnpm add @kumo-group/os-ui-core @kumo-group/os-ui-desktop @kumo-group/os-ui-theme-macos
 ```
 
   </TabItem>
   <TabItem label="npm">
 
 ```bash
-npm install @react-ui-os/core @react-ui-os/desktop @react-ui-os/theme-macos
+npm install @kumo-group/os-ui-core @kumo-group/os-ui-desktop @kumo-group/os-ui-theme-macos
 ```
 
   </TabItem>
   <TabItem label="bun">
 
 ```bash
-bun add @react-ui-os/core @react-ui-os/desktop @react-ui-os/theme-macos
+bun add @kumo-group/os-ui-core @kumo-group/os-ui-desktop @kumo-group/os-ui-theme-macos
 ```
 
   </TabItem>
@@ -43,14 +43,14 @@ Optional: pick a branded theme.
   <TabItem label="pnpm">
 
 ```bash
-pnpm add @react-ui-os/theme-windows
+pnpm add @kumo-group/os-ui-theme-windows
 ```
 
   </TabItem>
   <TabItem label="npm">
 
 ```bash
-npm install @react-ui-os/theme-windows
+npm install @kumo-group/os-ui-theme-windows
 ```
 
   </TabItem>
@@ -59,9 +59,9 @@ npm install @react-ui-os/theme-windows
 ## Your first desktop
 
 ```tsx title="App.tsx"
-import type { App } from "@react-ui-os/core";
-import { Desktop } from "@react-ui-os/desktop";
-import { macosTheme } from "@react-ui-os/theme-macos";
+import type { App } from "@kumo-group/os-ui-core";
+import { Desktop } from "@kumo-group/os-ui-desktop";
+import { macosTheme } from "@kumo-group/os-ui-theme-macos";
 
 const apps: App[] = [
   {
@@ -91,7 +91,7 @@ The library mounts client-side. The bundles ship their `"use client"` directives
 ```tsx title="app/page.tsx"
 "use client";
 
-import { Desktop } from "@react-ui-os/desktop";
+import { Desktop } from "@kumo-group/os-ui-desktop";
 import { apps } from "./apps"; // defines content components, so this module is client code
 // ...
 ```
@@ -116,10 +116,10 @@ Confirm React 19 and that your bundler resolves the `package.json` `"exports"` f
 The library uses `position: fixed; inset: 0` on the desktop root. Make sure no parent forces `overflow: hidden` on the entire viewport before the desktop mounts.
 
 **Custom event collisions.**
-The library dispatches events on the namespace `react-ui-os:*`. If your app uses the same prefix, override the storage adapter prefix:
+The library dispatches events on the namespace `kumo-os-ui:*`. If your app uses the same prefix, override the storage adapter prefix:
 
 ```ts
-import { createLocalStorageAdapter } from "@react-ui-os/core";
+import { createLocalStorageAdapter } from "@kumo-group/os-ui-core";
 
 const storage = createLocalStorageAdapter("acme-os");
 <Desktop apps={apps} theme={theme} storage={storage} />;

@@ -5,7 +5,7 @@ import mdx from "@astrojs/mdx";
 import starlight from "@astrojs/starlight";
 import { rehypeBaseLinks } from "./plugins/rehype-base-links.mjs";
 
-// Resolve every @react-ui-os/* workspace package to its TypeScript source.
+// Resolve every @kumo-group/os-ui-* workspace package to its TypeScript source.
 // The docs site is built straight from source (the deploy workflow runs
 // `pnpm --filter docs build` without building the libraries first), so the
 // `dist/` directories don't exist on a clean checkout. The `source` export
@@ -23,7 +23,7 @@ const PACKAGES = [
   "theme-windows",
 ];
 const sourceAliases = PACKAGES.map((name) => ({
-  find: `@react-ui-os/${name}`,
+  find: `@kumo-group/os-ui-${name}`,
   replacement: fileURLToPath(
     new URL(`../../packages/${name}/src/index.ts`, import.meta.url),
   ),
@@ -32,8 +32,8 @@ const sourceAliases = PACKAGES.map((name) => ({
 // GitHub Pages deploy. Change `site` and drop `base` once a custom domain
 // is wired up via a CNAME file. The workflow at .github/workflows/docs.yml
 // reads neither: it just builds with these values baked in.
-const SITE = process.env.ASTRO_SITE ?? "https://saschb2b.github.io";
-const BASE = process.env.ASTRO_BASE ?? "/react-ui-os";
+const SITE = process.env.ASTRO_SITE ?? "https://kumo-group.github.io";
+const BASE = process.env.ASTRO_BASE ?? "/kumo-os-ui";
 
 // Social card image used by every page. Using the macOS desktop wallpaper as
 // the stand-in until a dedicated branded card is rendered, see Changelog
@@ -47,11 +47,11 @@ export default defineConfig({
   // The dev toolbar overlaps the docs UI in local dev. Turn it off.
   devToolbar: { enabled: false },
   // Rewrite root-absolute markdown links to carry the deploy base so they work
-  // on GitHub Pages (served under /react-ui-os). Content stays base-agnostic.
+  // on GitHub Pages (served under /kumo-os-ui). Content stays base-agnostic.
   markdown: { rehypePlugins: [rehypeBaseLinks(BASE)] },
   integrations: [
     starlight({
-      title: "react-ui-os",
+      title: "kumo-os-ui",
       description:
         "A React component library that ships a working OS-style desktop in one line.",
       logo: undefined,
@@ -63,7 +63,7 @@ export default defineConfig({
         { tag: "meta", attrs: { property: "og:image:height", content: "1440" } },
         {
           tag: "meta",
-          attrs: { property: "og:image:alt", content: "react-ui-os desktop wallpaper" },
+          attrs: { property: "og:image:alt", content: "kumo-os-ui desktop wallpaper" },
         },
         // Twitter / X.
         {
@@ -75,7 +75,7 @@ export default defineConfig({
           tag: "meta",
           attrs: {
             name: "twitter:image:alt",
-            content: "react-ui-os desktop wallpaper",
+            content: "kumo-os-ui desktop wallpaper",
           },
         },
         // Theme color picks up the dock accent in browser chrome.
@@ -94,7 +94,7 @@ export default defineConfig({
         {
           icon: "github",
           label: "GitHub",
-          href: "https://github.com/saschb2b/react-ui-os",
+          href: "https://github.com/kumo-group/kumo-os-ui",
         },
       ],
       customCss: ["./src/styles/brand.css"],

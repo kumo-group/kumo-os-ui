@@ -82,7 +82,7 @@ export function listRecentItems(): RecentEntry[] {
       }
     } catch (err) {
       if (typeof process !== "undefined" && process.env?.NODE_ENV !== "production") {
-        console.warn("[react-ui-os] recents source threw:", err);
+        console.warn("[kumo-os-ui] recents source threw:", err);
       }
     }
   }

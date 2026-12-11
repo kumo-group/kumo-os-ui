@@ -11,8 +11,8 @@ import {
   type ReactNode,
   type SetStateAction,
 } from "react";
-import type { App } from "@react-ui-os/core";
-import { useWindowManager } from "@react-ui-os/core";
+import type { App } from "@kumo-group/os-ui-core";
+import { useWindowManager } from "@kumo-group/os-ui-core";
 import { useApps, useTheme } from "../desktop-context";
 import { nextCascadeIndex, pickInitialBounds } from "../util/initial-bounds";
 import { SPOTLIGHT_OPEN_EVENT } from "../events";
@@ -226,7 +226,7 @@ export function useLauncher(): LauncherState {
             typeof process !== "undefined" &&
             process.env?.NODE_ENV !== "production"
           ) {
-            console.warn("[react-ui-os] launcher source threw:", err);
+            console.warn("[kumo-os-ui] launcher source threw:", err);
           }
           return [];
         }

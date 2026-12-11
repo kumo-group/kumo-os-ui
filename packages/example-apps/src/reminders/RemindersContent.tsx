@@ -10,7 +10,7 @@ import {
   type CSSProperties,
   type KeyboardEvent,
 } from "react";
-import { useApp, useDesktopContext, useTheme, Toggle } from "@react-ui-os/desktop";
+import { useApp, useDesktopContext, useTheme, Toggle } from "@kumo-group/os-ui-desktop";
 import {
   addReminder,
   clearCompleted,

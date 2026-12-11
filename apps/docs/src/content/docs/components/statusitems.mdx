@@ -22,7 +22,7 @@ import {
   registerStatusItem,
   unregisterStatusItem,
   type StatusItem,
-} from "@react-ui-os/desktop";
+} from "@kumo-group/os-ui-desktop";
 ```
 
 ## Register an item
@@ -63,7 +63,7 @@ When the widget's contents change (battery percentage, sync progress), have its 
 
 ```tsx
 import { useEffect } from "react";
-import { registerStatusItem } from "@react-ui-os/desktop";
+import { registerStatusItem } from "@kumo-group/os-ui-desktop";
 
 export function BatteryStatusItem() {
   const level = useBatteryLevel();

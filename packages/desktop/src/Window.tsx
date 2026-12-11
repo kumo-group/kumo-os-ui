@@ -7,8 +7,8 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import { useWindowManager } from "@react-ui-os/core";
-import type { OpenWindow } from "@react-ui-os/core";
+import { useWindowManager } from "@kumo-group/os-ui-core";
+import type { OpenWindow } from "@kumo-group/os-ui-core";
 import { useApp, useApps, useTheme } from "./desktop-context";
 import { getDockTileRect } from "./Dock";
 import { clampWindowToWorkArea } from "./util/clamp";

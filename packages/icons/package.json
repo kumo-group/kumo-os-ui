@@ -1,14 +1,14 @@
 {
-  "name": "@react-ui-os/icons",
-  "version": "0.0.0",
-  "private": true,
-  "description": "License-vetted app icon components for react-ui-os, in line and Fluent styles.",
+  "name": "@kumo-group/os-ui-icons",
+  "version": "0.1.0",
+  "private": false,
+  "description": "License-vetted app icon components for kumo-os-ui, in line and Fluent styles.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/saschb2b/react-ui-os.git",
+    "url": "git+https://github.com/kumo-group/kumo-os-ui.git",
     "directory": "packages/icons"
   },
-  "homepage": "https://saschb2b.github.io/react-ui-os",
+  "homepage": "https://github.com/kumo-group/kumo-os-ui#readme",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -45,5 +45,9 @@
     "@types/react": "^19.0.0",
     "react": "^19.0.0",
     "typescript": "^6.0.0"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   }
 }

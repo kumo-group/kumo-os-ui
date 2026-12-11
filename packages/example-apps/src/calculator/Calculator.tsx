@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import type { AppContentProps } from "@react-ui-os/core";
-import { useApp, useTheme } from "@react-ui-os/desktop";
+import type { AppContentProps } from "@kumo-group/os-ui-core";
+import { useApp, useTheme } from "@kumo-group/os-ui-desktop";
 import {
   chooseOperator,
   clearAll,

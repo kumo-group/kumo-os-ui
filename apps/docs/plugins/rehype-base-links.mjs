@@ -1,7 +1,7 @@
 // Prepend the configured base path to root-absolute links in markdown content.
 // Astro rewrites its own routing and asset URLs for the deploy base, but it
 // does not touch hardcoded `/foo` links written in markdown. On a based deploy
-// (GitHub Pages at /react-ui-os) every `[x](/y)` would resolve to the domain
+// (GitHub Pages at /kumo-os-ui) every `[x](/y)` would resolve to the domain
 // root and 404. This rewrites them at build time so doc content stays
 // base-agnostic. External links, protocol-relative links, anchors, and links
 // already under the base are left alone. Only markdown content runs through

@@ -1,6 +1,6 @@
 "use client";
 
-import type { OpenWindow, OsTheme } from "@react-ui-os/core";
+import type { OpenWindow, OsTheme } from "@kumo-group/os-ui-core";
 
 /**
  * Workspace thumbnail strip: a live miniature of each workspace (wallpaper

@@ -7,7 +7,7 @@ export default defineConfig({
   dts: true,
   clean: true,
   sourcemap: true,
-  external: ["react", "react-dom", "react/compiler-runtime", "@react-ui-os/core"],
+  external: ["react", "react-dom", "react/compiler-runtime", "@kumo-group/os-ui-core"],
   esbuildPlugins: [reactCompilerEsbuild()],
   // esbuild drops "use client" when bundling; restore it so React Server
   // Components consumers (Next.js App Router) can import the components

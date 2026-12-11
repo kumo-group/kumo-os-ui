@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useWindowManager, windowIdOf } from "@react-ui-os/core";
+import { useWindowManager, windowIdOf } from "@kumo-group/os-ui-core";
 import { useApps, useTheme } from "./desktop-context";
 import {
   APP_SWITCHER_CYCLE_EVENT,
