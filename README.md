@@ -64,15 +64,18 @@ Most React UI libraries ship fifty components and let you wire them. That produc
 
 ## Packages
 
-| Package                      | Purpose                                                                                                                                                                               |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Package                           | Purpose                                                                                                                                                                               |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `@kumo-group/os-ui-core`          | Pure logic. Window manager, app and theme types, storage adapter. No JSX.                                                                                                             |
 | `@kumo-group/os-ui-desktop`       | The components. `<Desktop>`, `<DesktopProvider>`, `<Wallpaper>`, `<MenuBar>`, `<Dock>`, `<WindowLayer>`, `<Window>`, `<Spotlight>`, `<Settings>`, `<FileExplorer>`, `<DesktopIcons>`. |
+| `@kumo-group/os-ui-cli`           | Command-line installer for registry apps.                                                                                                                                             |
+| `@kumo-group/os-ui-icons`         | License-vetted application icon components.                                                                                                                                           |
+| `@kumo-group/os-ui-example-apps`  | Example applications distributed through the registry.                                                                                                                                |
 | `@kumo-group/os-ui-theme-macos`   | macOS clone. Traffic lights, a floating dock with a fisheye, a translucent menu bar, the Tahoe wallpaper.                                                                             |
 | `@kumo-group/os-ui-theme-windows` | Windows clone. Caption-button controls, a bottom taskbar that does not magnify, a Start launcher, lighter shadows.                                                                    |
 | `@kumo-group/os-ui-theme-ubuntu`  | Ubuntu (GNOME) clone. Yaru dark palette, a top bar with a centered clock, a left dock, round symbolic window controls, a Quick Settings popover.                                      |
 
-All five packages ship dual ESM/CJS bundles + TypeScript declarations via `tsup`. Source-exported during in-repo development via a `source` Vite condition; consumers resolve through the bundled `dist/` output.
+All eight public packages ship their intended build outputs. The library packages ship dual ESM/CJS bundles + TypeScript declarations via `tsup`. Source-exported during in-repo development via a `source` Vite condition; consumers resolve through the bundled `dist/` output.
 
 ## Concepts
 
@@ -107,7 +110,7 @@ pnpm test                      # vitest across all packages
 pnpm build                     # turbo build (produces dist/ for each package)
 ```
 
-The repo is a `pnpm` + Turborepo monorepo. CI runs typecheck + test + build on every push (`.github/workflows/ci.yml`); the docs deploy to GitHub Pages from `main` (`.github/workflows/docs.yml`).
+The repo is a `pnpm` + Turborepo monorepo. CI runs format, lint, typecheck, test, and build on pushes to `master` and on pull requests (`.github/workflows/ci.yml`); the docs deploy to GitHub Pages from `master` (`.github/workflows/docs.yml`).
 
 ## Layout
 

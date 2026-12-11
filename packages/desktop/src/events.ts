@@ -12,8 +12,7 @@ export const SPOTLIGHT_OPEN_EVENT = "kumo-os-ui:spotlight-open";
  * this so any custom menu-bar item or keyboard shortcut can open it
  * without prop drilling.
  */
-export const NOTIFICATION_CENTER_TOGGLE_EVENT =
-  "kumo-os-ui:notification-center-toggle";
+export const NOTIFICATION_CENTER_TOGGLE_EVENT = "kumo-os-ui:notification-center-toggle";
 
 /**
  * Toggle the Quick Settings popover (the GNOME system menu / macOS Control

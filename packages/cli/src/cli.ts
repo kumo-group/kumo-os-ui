@@ -509,9 +509,7 @@ function build(args: Args): number {
       `${green("built")} ${registry.apps.length} apps ${dim(`→ ${toPosix(out)}`)}`,
     );
     console.log(
-      dim(
-        `  host this file and install from it: kumo-os-ui add <id> --registry <url>`,
-      ),
+      dim(`  host this file and install from it: kumo-os-ui add <id> --registry <url>`),
     );
   }
   return 0;

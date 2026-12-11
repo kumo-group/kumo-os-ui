@@ -7,8 +7,8 @@ imports the desktop, and themes depend on it for types only.
 
 ## Entry points
 
-| Import                             | Contents                                                                  |
-| ---------------------------------- | ------------------------------------------------------------------------- |
+| Import                                  | Contents                                                                  |
+| --------------------------------------- | ------------------------------------------------------------------------- |
 | `@kumo-group/os-ui-core`                | everything below, plus `App`, `OsTheme`, and the customizable field types |
 | `@kumo-group/os-ui-core/window-manager` | `WindowManagerProvider`, `useWindowManager`, reducer, `windowIdOf`        |
 | `@kumo-group/os-ui-core/storage`        | `StorageAdapter`, `createLocalStorageAdapter`                             |

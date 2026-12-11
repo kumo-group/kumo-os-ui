@@ -142,7 +142,10 @@ describe("run (built-in registry)", () => {
     writeFileSync(
       join(dir, "package.json"),
       JSON.stringify({
-        dependencies: { "@kumo-group/os-ui-core": "*", "@kumo-group/os-ui-desktop": "*" },
+        dependencies: {
+          "@kumo-group/os-ui-core": "*",
+          "@kumo-group/os-ui-desktop": "*",
+        },
       }),
       "utf8",
     );
