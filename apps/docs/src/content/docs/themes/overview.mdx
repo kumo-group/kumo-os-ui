@@ -1,0 +1,145 @@
+---
+title: Overview
+description: The skeleton is one thing. The look is a theme. react-ui-os ships three reference themes that clone macOS, Windows, and Ubuntu, and you can write your own.
+sidebar:
+  order: 1
+---
+
+import TypeTable from "~/components/TypeTable.astro";
+import macosShot from "../../../assets/themes-macos.jpg";
+import windowsShot from "../../../assets/themes-windows.jpg";
+import ubuntuShot from "../../../assets/themes-ubuntu.jpg";
+
+The library splits "the system" from "the look." The **window manager**, the **dock**, the **menu bar**, the **windowing rules**, the **keyboard shortcuts**: all of that is the skeleton. **Themes** are token bags that dress it.
+
+## Two ways themes flex
+
+| Layer          | What changes                                                                                                       |
+| -------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **Build-time** | The consumer picks one theme at app boot. `<Desktop theme={windowsTheme} />` vs. `<Desktop theme={macosTheme} />`. |
+| **Runtime**    | The end user tweaks a bounded subset via the Settings panel. The theme declares which tokens are open.             |
+
+Runtime themes are not full theme swaps. They are **overlays**: user prefs sit on top of the declared theme's defaults, and only the paths the theme listed under `customizable` are applied. Stale prefs (a token the theme later removed) are silently ignored.
+
+## `OsTheme` shape
+
+<TypeTable name="OsTheme" hideDescription />
+
+Six required token categories, an optional `elevation` token, and an optional **customizable** map. The library's components consume tokens via `useTheme()`.
+
+## What each category covers
+
+| Category    | Drives                                                                                                                                                                             |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `palette`   | Surface colors, text colors, baseline accent, hairline borders. App accents override the baseline per-app.                                                                         |
+| `shape`     | Radii: `windowRadius` (large), `dockTileRadius` (squircle), `small` (pills, chips, tooltips).                                                                                      |
+| `motion`    | Durations in milliseconds and easings as CSS strings. Window open, dock hover, minimize genie, plus the optional `dockMagnification` peak (set it to 1 to switch the fisheye off). |
+| `blur`      | `backdrop-filter` strings for the menu bar / dock surface and for Spotlight separately.                                                                                            |
+| `elevation` | Optional. Focused and unfocused window drop shadows (`windowFocused`, `windowUnfocused`). Falls back to a neutral default; a flat theme can set both to `"none"`.                  |
+| `wallpaper` | `src` (image URL), `parallax` (cursor-driven shift), `vignette` (dark radial overlay).                                                                                             |
+| `chrome`    | Structural variants: window control style, dock position, dock style (floating pill vs flush taskbar), menu-bar placement, clock placement, and the Quick Settings popover toggle. |
+
+## `chrome`: the structural lever
+
+<TypeTable name="OsThemeChrome" hideDescription />
+
+This is the part that does not exist in component libraries. It is what lets a SaaS dashboard hide the wallpaper and put the dock on the left, and lets a maker tool keep the full macOS register. Same components, different stance.
+
+`windowControls` has four registers: `"traffic-lights"` (macOS, on the left), `"windows"` (a minimize / maximize / close caption cluster on the right, close turning red on hover), `"gnome"` (the Adwaita / Yaru trio of round symbolic buttons on the right, neutral hover), and `"minimal"` (a single close glyph). The Windows theme below picks `"windows"`; the Ubuntu theme picks `"gnome"`; the macOS default theme picks `"traffic-lights"`.
+
+`dockStyle` chooses the dock's form: `"floating"` (the macOS dock, a centered rounded pill that hovers above the edge) or `"bar"` (the Windows taskbar / GNOME panel shape, a flat bar flush to the edge, full width on the bottom or full height on the left, with an accent underline under running apps). It defaults to `"floating"`; Windows and Ubuntu set `"bar"`. `dockAlign` then packs a bar dock's icons `"center"` (macOS, Windows 11), `"start"` (GNOME, Windows 10), or `"end"`; Ubuntu sets `"start"` so the icons sit at the top with the launcher at the bottom.
+
+A few more `chrome` tokens dress the top bar. `menuBarClock` places the clock `"right"` (the macOS default, in the status cluster) or `"center"` (the GNOME placement, with the status indicators kept on the right and the workspace switcher on the left). `menuBarBrand` (default `true`) controls whether the bar carries the brand button; the macOS app-menu pattern reads as a relic in the GNOME register, so the Ubuntu theme sets it `false` and leaves the top-left to the workspace switcher. `quickSettings`, when true, turns the menu-bar status cluster into a single button that opens the [Quick Settings](/components/quicksettings/) popover. The Ubuntu theme sets all three.
+
+`launcher` picks how the [app launcher](/components/spotlight/) presents: `"spotlight"` (the macOS centered palette, default), `"grid"` (the GNOME Activities app grid), or `"menu"` (the Windows Start menu). All three share the same results and the Cmd-K shortcut; Ubuntu sets `"grid"` and Windows sets `"menu"`.
+
+## Themes that ship
+
+| Package                      | Stance                                                                                                                                                                                                                                                                   |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `@react-ui-os/theme-macos`   | macOS clone. Traffic lights, a floating dock with a fisheye, a translucent top menu bar, the Tahoe wallpaper. Light and dark appearance, following the system by default. With no wallpaper it doubles as the bare skeleton. Call `createMacosTheme({ wallpaperSrc })`.  |
+| `@react-ui-os/theme-windows` | Windows clone. Caption-button window controls, a bottom taskbar that does not magnify, a Start launcher, no menu bar. Light and dark (Mica) appearance, following the system by default. Exercises `chrome.windowControls: "windows"` and `motion.dockMagnification: 1`. |
+| `@react-ui-os/theme-ubuntu`  | Ubuntu (GNOME) clone. Yaru palette (light and dark, following the system by default), Ubuntu orange, a left bar dock, round symbolic window controls, a centered clock, and a Quick Settings popover. The only theme that pairs a top menu bar with a left dock.         |
+
+The same components, in the macOS stance: traffic-light windows, a floating dock with a fisheye, a translucent menu bar, on the Tahoe wallpaper.
+
+<img
+  src={macosShot.src}
+  alt="The macOS theme: a window with red, yellow, and green traffic-light controls and a floating dock over the macOS Tahoe wallpaper"
+  style={{
+    maxWidth: "100%",
+    height: "auto",
+    borderRadius: "8px",
+    border: "1px solid var(--sl-color-gray-5)",
+  }}
+/>
+
+And in the Windows stance: caption-button windows, a bottom taskbar with a Start launcher and a clock, on a Windows 11 wallpaper.
+
+<img
+  src={windowsShot.src}
+  alt="The Windows theme: a dark Windows-style desktop with a caption-button window and a bottom taskbar showing a Start launcher, centered app icons, and a clock, over a dark Windows 11 wallpaper"
+  style={{
+    maxWidth: "100%",
+    height: "auto",
+    borderRadius: "8px",
+    border: "1px solid var(--sl-color-gray-5)",
+  }}
+/>
+
+And in the Ubuntu stance: a top bar with a centered clock, a left bar dock, round symbolic window controls, and the Quick Settings popover open at the right.
+
+<img
+  src={ubuntuShot.src}
+  alt="The Ubuntu theme: a dark GNOME-style desktop with a top bar, a centered clock, a left dock flush to the edge, a window with round symbolic controls, and the Quick Settings popover showing a volume slider and Wired, Power Mode, Dark Style, and Do Not Disturb tiles"
+  style={{
+    maxWidth: "100%",
+    height: "auto",
+    borderRadius: "8px",
+    border: "1px solid var(--sl-color-gray-5)",
+  }}
+/>
+
+## Light and dark appearance
+
+A theme ships both a light and a dark look from one object. Author the base palette in whichever mode is natural, then supply the opposite under `appearances` (typically `palette` and `elevation`); everything else, including the accent, is inherited from the base. macOS and Windows are light with a `dark` variant; Ubuntu is dark with a `light` variant. Set `appearance` to `"auto"` to follow the OS color scheme (`prefers-color-scheme`), or `"light"` / `"dark"` to force one. The desktop resolves it live, so an "auto" theme tracks the system as it flips.
+
+```ts
+appearance: "auto",
+appearances: {
+  // A light-base theme supplies its dark variant (Ubuntu supplies `light`).
+  dark: {
+    palette: { background: "#1e2129", surface: "rgba(28,30,38,0.78)", textPrimary: "#f1f3f8" },
+  },
+},
+```
+
+Expose the switch to the end user by adding an `"appearance"` select to `customizable` (`Auto` / `Light` / `Dark`); the Settings window renders it like any other field. All three reference themes do this, defaulting to Auto. A theme that declares neither variant is single-look, and the overlay is a no-op.
+
+## Wallpaper
+
+The wallpaper is `wallpaper.src`. It can differ per appearance: the light-base themes take a `darkWallpaperSrc` (used in dark mode) and the dark-base Ubuntu takes a `lightWallpaperSrc`, each wired into the matching `appearances[mode].wallpaper.src`. Toggling light/dark then swaps the backdrop, not just the chrome.
+
+The desktop never pops the wallpaper in like a web image: each one is decoded off-screen first, then dissolves in over the theme's base color, and a change crossfades the new image over the old. The fade follows the GNOME model (which waits for the background to load before revealing it) and honors `prefers-reduced-motion` by skipping the dissolve.
+
+To let the end user choose a wallpaper, pass `wallpaperOptions` (a list of `{ src, label }`) to the theme factory; the theme then exposes an `image-pick` "Wallpaper" field in Settings > Appearance. A pick overrides the appearance default at `wallpaper.src` until the field is reset.
+
+## Picking a theme
+
+```tsx
+import { macosTheme, createMacosTheme } from "@react-ui-os/theme-macos";
+import { createWindowsTheme } from "@react-ui-os/theme-windows";
+import { createUbuntuTheme } from "@react-ui-os/theme-ubuntu";
+
+// Build-time choice. Swap the right side for whichever stance fits.
+const theme = createMacosTheme({ wallpaperSrc: "/macos-wallpaper.jpg" });
+
+<Desktop apps={apps} theme={theme} />;
+```
+
+## See also
+
+- [Theme editor](/theme-editor/): click a theme together on a live desktop and copy the file out.
+- [Customizable schema](/themes/customizable/): how a theme exposes runtime overrides to Settings.
+- [Writing a theme](/themes/writing/): authoring and factory patterns.
+- [`useTheme`](/api/usetheme/): reading tokens from a component.

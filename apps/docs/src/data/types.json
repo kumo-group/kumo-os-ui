@@ -1,0 +1,813 @@
+{
+  "types": {
+    "App": {
+      "name": "App",
+      "package": "@react-ui-os/core",
+      "sourceFile": "packages/core/src/types.ts",
+      "kind": "interface",
+      "description": "Public face of an app installed in the desktop.\n\nApps are the central registry: a single object describing one of these is\npicked up by the dock, the menu bar, Spotlight, keyboard shortcuts, and any\nother surface that knows how to look at the app list. Contributing to one\nplace contributes to all of them.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "optional": false,
+          "description": "URL- and css-safe id. Used as the stable window id (`app:<id>`)."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": false,
+          "description": "Human-readable name shown in the dock, menu bar, and Spotlight."
+        },
+        {
+          "name": "tagline",
+          "type": "string",
+          "optional": true,
+          "description": "Optional one-line subtitle for Spotlight and dock tooltips."
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "optional": true,
+          "description": "Accent color. Themes use it to tint the dock tile gradient, the window\ntop-edge highlight, and the menu-bar status dot when this app is focused.\nWhen absent, the theme's default accent is used."
+        },
+        {
+          "name": "icon",
+          "type": "ComponentType<{ size?: number }>",
+          "optional": true,
+          "description": "Default icon. Themes render a fallback letter when absent."
+        },
+        {
+          "name": "icons",
+          "type": "Record<string, ComponentType<{ size?: number }>>",
+          "optional": true,
+          "description": "Per-icon-style variants, keyed by the theme's `chrome.iconStyle` (e.g.\n`{ fluent: WindowsNotesIcon }`). The active theme's style selects one;\nanything missing falls back to `icon`. Lets one app carry a platform-native\nicon per OS clone (Fluent on Windows, an SF-style glyph on macOS) without\nthe component branching on the theme."
+        },
+        {
+          "name": "iconArt",
+          "type": "ComponentType<{ size?: number }>",
+          "optional": true,
+          "description": "Subject illustration painted inside the dock tile, on top of the accent\ngradient. Optional; themes fall back to the resolved `icon` or a letter."
+        },
+        {
+          "name": "defaultBounds",
+          "type": "{ w: number; h: number }",
+          "optional": true,
+          "description": "Default window bounds when first opened. Theme has the fallback."
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "optional": true,
+          "description": "Category the app files under in the Start menu's Category view. Windows\ngroups All apps into eight fixed categories (Productivity, Utilities &\nTools, Creativity, Games, Entertainment, Accessibility, Information &\nReading, Other); a category renders only once at least three apps carry\nit, everything else lands under Other. Optional; uncategorized apps go\nto Other.\nSource: https://www.windowslatest.com/2025/06/18/you-cannot-create-new-categories-in-new-windows-11-start-menu/"
+        },
+        {
+          "name": "content",
+          "type": "ComponentType<AppContentProps>",
+          "optional": false,
+          "description": "The window's body."
+        }
+      ]
+    },
+    "AppContentProps": {
+      "name": "AppContentProps",
+      "package": "@react-ui-os/core",
+      "sourceFile": "packages/core/src/types.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "appId",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "focused",
+          "type": "boolean",
+          "optional": false,
+          "description": "True if this window is the currently focused one."
+        }
+      ]
+    },
+    "OsTheme": {
+      "name": "OsTheme",
+      "package": "@react-ui-os/core",
+      "sourceFile": "packages/core/src/types.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "optional": false,
+          "description": "Theme id for storage namespacing."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": false,
+          "description": "Display name shown in dev tooling."
+        },
+        {
+          "name": "palette",
+          "type": "OsThemePalette",
+          "optional": false
+        },
+        {
+          "name": "shape",
+          "type": "OsThemeShape",
+          "optional": false
+        },
+        {
+          "name": "motion",
+          "type": "OsThemeMotion",
+          "optional": false
+        },
+        {
+          "name": "blur",
+          "type": "OsThemeBlur",
+          "optional": false
+        },
+        {
+          "name": "elevation",
+          "type": "OsThemeElevation",
+          "optional": true,
+          "description": "Window drop shadows. Optional: when a theme omits this, the components\nfall back to the neutral default elevation. A flat or retro theme can set\nboth to `\"none\"`; a cinematic theme can deepen them."
+        },
+        {
+          "name": "wallpaper",
+          "type": "OsThemeWallpaper",
+          "optional": false
+        },
+        {
+          "name": "chrome",
+          "type": "OsThemeChrome",
+          "optional": false
+        },
+        {
+          "name": "font",
+          "type": "string",
+          "optional": true,
+          "description": "Base CSS font-family for the desktop chrome. Each OS clone sets its\nplatform stack: the SF/system stack on macOS, Segoe UI on Windows, the\nUbuntu font on Ubuntu. The consumer is responsible for actually loading any\nnon-system webfont (a `@font-face` or a font-host link). Optional; defaults\nto a neutral system stack."
+        },
+        {
+          "name": "appearance",
+          "type": "ThemeAppearance",
+          "optional": true,
+          "description": "Preferred appearance. \"auto\" (the recommended default) follows the OS\ncolor scheme via `prefers-color-scheme`; \"light\"/\"dark\" force one. The\ndesktop resolves this and, when the result is dark, overlays\n`appearances.dark`. Omitted means the theme has a single (light) look."
+        },
+        {
+          "name": "appearances",
+          "type": "{ light?: OsThemeAppearance; dark?: OsThemeAppearance }",
+          "optional": true,
+          "description": "Optional appearance variants. A theme authors its base palette in whichever\nmode is natural (macOS and Windows are light, Ubuntu is dark) and supplies\nthe opposite mode here. When the resolved appearance matches a key present,\nits tokens overlay the base ones, so one object carries a light and a dark\nlook. Expose `\"appearance\"` as a `customizable` select to let the end user\nswitch between them."
+        },
+        {
+          "name": "customizable",
+          "type": "Record<string, CustomizableField>",
+          "optional": true,
+          "description": "End-user tweakable subset of the theme. Keys are dotted paths into the\ntheme object (e.g. `\"palette.accent\"`, `\"shape.dockTileRadius\"`). The\nSettings system app reads this map and renders one field per entry; the\nlibrary persists the chosen value via the storage adapter and overlays\nit on top of the theme defaults to produce the effective theme.\n\nA theme that omits this field exposes no settings panel. A theme that\nsupplies ten entries gets a ten-field panel for free."
+        }
+      ]
+    },
+    "OsThemePalette": {
+      "name": "OsThemePalette",
+      "package": "@react-ui-os/core",
+      "sourceFile": "packages/core/src/types.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "background",
+          "type": "string",
+          "optional": false,
+          "description": "Fallback background when no wallpaper is set."
+        },
+        {
+          "name": "surface",
+          "type": "string",
+          "optional": false,
+          "description": "Surface tint applied to menu bar, dock, and window chrome."
+        },
+        {
+          "name": "textPrimary",
+          "type": "string",
+          "optional": false,
+          "description": "Primary text color on surfaces."
+        },
+        {
+          "name": "textSecondary",
+          "type": "string",
+          "optional": false,
+          "description": "Secondary / muted text."
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "optional": false,
+          "description": "Default accent. Apps may override per-app."
+        },
+        {
+          "name": "border",
+          "type": "string",
+          "optional": false,
+          "description": "Border / hairline color."
+        }
+      ]
+    },
+    "OsThemeShape": {
+      "name": "OsThemeShape",
+      "package": "@react-ui-os/core",
+      "sourceFile": "packages/core/src/types.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "windowRadius",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "dockTileRadius",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "small",
+          "type": "number",
+          "optional": false,
+          "description": "Small radius for pills, tooltips, menu-bar chips."
+        }
+      ]
+    },
+    "OsThemeMotion": {
+      "name": "OsThemeMotion",
+      "package": "@react-ui-os/core",
+      "sourceFile": "packages/core/src/types.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "windowOpenDurationMs",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "windowOpenEasing",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "windowOpenScale",
+          "type": "number",
+          "optional": true,
+          "description": "Scale a window grows from as it opens (and shrinks to as it closes).\nOptional, defaults to 0.92 (a subtle macOS-like pop). A theme that imitates\nGNOME, where a window rises from a near-flat sliver, sets a smaller value."
+        },
+        {
+          "name": "windowOpenOrigin",
+          "type": "string",
+          "optional": true,
+          "description": "`transform-origin` the open scale pivots on. Optional, defaults to center,\nthe point a new macOS or Windows window grows from. GNOME maps a normal\nwindow from its bottom edge (pivot 0.5, 1.0), so the Ubuntu theme sets\n\"50% 100%\" to rise from the bottom. Applied only during the open phase, so\nclose and minimize keep their own pivots."
+        },
+        {
+          "name": "dockHoverDurationMs",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "dockMagnification",
+          "type": "number",
+          "optional": true,
+          "description": "Peak scale of the hovered dock tile (the macOS fisheye magnification).\nOptional: defaults to the macOS-like 1.5. Set to 1 to switch the fisheye\noff entirely, the register a Windows taskbar or GNOME dash uses."
+        },
+        {
+          "name": "genieDurationMs",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "genieEasing",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "genieScale",
+          "type": "number",
+          "optional": true,
+          "description": "Fallback scale a minimizing window shrinks to when no dock tile is found,\nso it collapses in place. Optional, defaults to 0.08. When a dock tile is\npresent the window instead scales to the tile's own footprint, the way\nGNOME scales a window to its icon geometry (geom.width / actor.width)."
+        },
+        {
+          "name": "missionControlDurationMs",
+          "type": "number",
+          "optional": false,
+          "description": "Mission Control spread and collapse. Its own gesture, distinct from the\nwindow open and genie pacing (the macOS expose zoom runs roughly 0.2 to\n0.25s)."
+        },
+        {
+          "name": "missionControlEasing",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "contextMenuDurationMs",
+          "type": "number",
+          "optional": true,
+          "description": "Context menu entrance. Each platform animates its right-click menu\ndifferently, so these drive one shared keyframe (opacity always fades in):\n\n- `contextMenuScale` (default 1, no scale) is the start scale. A GTK4\n  PopoverMenu pops up scaling from the anchor, so the Ubuntu theme sets a\n  value just under 1.\n- `contextMenuTranslateY` (default 0) is a start vertical offset in px: the\n  Windows 11 Fluent menu fades and slides (MenuPopupThemeTransition). The\n  component flips the sign when the menu opens upward.\n- macOS leaves both at their defaults, an NSMenu just fades in (rendered by\n  the Window Server), with no scale or slide.\n\n`contextMenuDurationMs` defaults to 120 (a quick menu fade); Windows Fluent\nuses 167. `contextMenuEasing` falls back to `windowOpenEasing`."
+        },
+        {
+          "name": "contextMenuEasing",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "contextMenuScale",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "contextMenuTranslateY",
+          "type": "number",
+          "optional": true
+        }
+      ]
+    },
+    "OsThemeBlur": {
+      "name": "OsThemeBlur",
+      "package": "@react-ui-os/core",
+      "sourceFile": "packages/core/src/types.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "surface",
+          "type": "string",
+          "optional": false,
+          "description": "Backdrop-filter applied to surface chrome (menu bar, dock)."
+        },
+        {
+          "name": "spotlight",
+          "type": "string",
+          "optional": false,
+          "description": "Backdrop-filter applied to Spotlight."
+        }
+      ]
+    },
+    "OsThemeWallpaper": {
+      "name": "OsThemeWallpaper",
+      "package": "@react-ui-os/core",
+      "sourceFile": "packages/core/src/types.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "src",
+          "type": "string",
+          "optional": true,
+          "description": "Wallpaper image url. When absent, the palette background fills the desktop."
+        },
+        {
+          "name": "parallax",
+          "type": "boolean",
+          "optional": true,
+          "description": "Enables cursor-driven parallax."
+        },
+        {
+          "name": "vignette",
+          "type": "boolean",
+          "optional": true,
+          "description": "Adds a dark vignette over the wallpaper."
+        }
+      ]
+    },
+    "OsThemeChrome": {
+      "name": "OsThemeChrome",
+      "package": "@react-ui-os/core",
+      "sourceFile": "packages/core/src/types.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "windowControls",
+          "type": "\"traffic-lights\" | \"windows\" | \"gnome\" | \"minimal\"",
+          "optional": false,
+          "description": "Window title-bar control style. `\"traffic-lights\"` is the macOS trio on\nthe left; `\"windows\"` is the Windows 11 caption cluster flush in the\ntop-right corner; `\"gnome\"` is the Adwaita/Yaru trio of round symbolic\nbuttons on the right; `\"minimal\"` is a single close affordance."
+        },
+        {
+          "name": "dockPosition",
+          "type": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"hidden\"",
+          "optional": false,
+          "description": "Screen edge the dock or taskbar sits on. All four edges are supported:\nWindows moves its taskbar to any edge (Insider builds, May 2026:\nhttps://blogs.windows.com/windows-insider/2026/05/15/improving-windows-quality-making-taskbar-and-start-more-personal/)\nand the macOS Dock offers left, bottom, and right. Flyout surfaces (the\nStart-style launcher, toasts, the notification center, desktop icons)\nfollow the chosen edge so nothing overlaps the bar."
+        },
+        {
+          "name": "dockStyle",
+          "type": "\"floating\" | \"bar\"",
+          "optional": true,
+          "description": "Dock form. `\"floating\"` is the macOS dock: a centered rounded pill that\nhovers above the edge with a gap. `\"bar\"` is the Windows taskbar / GNOME\npanel shape: a flat bar flush to the edge, spanning the full width\n(top/bottom) or height (left/right), square corners, an accent underline\nunder running apps. Optional, defaults to `\"floating\"`. Ignored when\n`dockPosition` is `\"hidden\"`."
+        },
+        {
+          "name": "launcher",
+          "type": "\"spotlight\" | \"grid\" | \"menu\"",
+          "optional": true,
+          "description": "Presentation of the app launcher / search surface. `\"spotlight\"` (default)\nis the macOS centered command palette; `\"grid\"` is the GNOME Activities\napp-grid overview (a full-bleed search field over a grid of app icons);\n`\"menu\"` is the Windows Start menu (a panel anchored above the dock\nlauncher with a search field and a grid of app tiles). All three share the\nsame results (apps, system windows, and `registerSpotlightSource` rows) and\nthe same Cmd/Ctrl+K shortcut; only the layout changes. Build a fully custom\nlauncher with the exported `useLauncher` hook."
+        },
+        {
+          "name": "dockAlign",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "optional": true,
+          "description": "How a `\"bar\"` dock packs its app icons along its long axis. `\"center\"`\n(default) is the macOS / Windows 11 placement; `\"start\"` packs them at the\ntop (vertical dock) or left (horizontal dock), the GNOME / Ubuntu and\nWindows 10 placement, leaving the launcher at the far end; `\"end\"` packs\nthem at the far end. Ignored by the `\"floating\"` dock, whose pill always\nhugs its icons. Windows 11 exposes the same lever as \"Taskbar alignment\";\nthe vertical taskbar offers top-aligned or centered the same way."
+        },
+        {
+          "name": "menuBar",
+          "type": "\"top\" | \"in-window\" | \"none\"",
+          "optional": false
+        },
+        {
+          "name": "menuBarClock",
+          "type": "\"right\" | \"center\"",
+          "optional": true,
+          "description": "Where the clock sits in the top menu bar. `\"right\"` (default) is the macOS\nplacement, in the status cluster. `\"center\"` adopts the GNOME top-bar\narrangement: the clock and date sit centered, the workspace switcher moves\nto the left, and the status indicators stay on the right. Ignored unless\n`menuBar` is `\"top\"`."
+        },
+        {
+          "name": "menuBarBrand",
+          "type": "boolean",
+          "optional": true,
+          "description": "Whether the top menu bar carries the brand button on the left (the macOS\nApple-menu analog that opens About / Settings). Defaults to true. A\nGNOME-style theme sets false: the top-left then holds only the workspace\nswitcher, and system actions stay reachable through Quick Settings,\nSpotlight, and the keyboard. Ignored unless `menuBar` is `\"top\"`."
+        },
+        {
+          "name": "quickSettings",
+          "type": "boolean",
+          "optional": true,
+          "description": "When true, the menu-bar status cluster becomes a single button that opens\nthe Quick Settings popover (the GNOME system menu, the macOS Control\nCenter, the Windows quick settings flyout). Populate the popover with\n`registerQuickSetting(...)`. Optional, defaults to false. Ignored unless\n`menuBar` is `\"top\"`."
+        },
+        {
+          "name": "showDesktopButton",
+          "type": "boolean",
+          "optional": true,
+          "description": "When true, a thin sliver at the far trailing corner of a `\"bar\"` dock\nacts as the Windows \"Show desktop\" button: one click minimizes every\nwindow on the active workspace, a second click restores the ones it\nminimized. Mirrors the Win+D toggle. The sliver sits past the clock on a\nhorizontal bar and at the very bottom of a vertical one. Optional,\ndefaults to false. Ignored by the floating dock.\nSource: https://support.microsoft.com/en-us/windows/customize-the-taskbar-in-windows-0657a50f-0cc7-dbfd-ae6b-05020b195b07"
+        },
+        {
+          "name": "taskViewButton",
+          "type": "boolean",
+          "optional": true,
+          "description": "When true, a Task View button sits in the leading cluster of a `\"bar\"`\ndock, beside the launcher. It opens the all-windows overview (Mission\nControl), the Windows 11 \"Task View\" taskbar button (Win+Tab). Optional,\ndefaults to false. Ignored by the floating dock and by bars whose\nlauncher is pinned to the trailing edge (the Ubuntu arrangement).\nSource: https://support.microsoft.com/en-us/windows/customize-the-taskbar-in-windows-0657a50f-0cc7-dbfd-ae6b-05020b195b07"
+        },
+        {
+          "name": "taskbarContextMenu",
+          "type": "boolean",
+          "optional": true,
+          "description": "When true, right-clicking an empty part of a `\"bar\"` dock opens a\ncontext menu with a \"Taskbar settings\" entry that opens the Settings\nwindow, the Windows 11 entry point to taskbar customization. Optional,\ndefaults to false. Right-clicking an app tile keeps its own menu.\nSource: https://support.microsoft.com/en-us/windows/customize-the-taskbar-in-windows-0657a50f-0cc7-dbfd-ae6b-05020b195b07"
+        },
+        {
+          "name": "dockAutoHide",
+          "type": "boolean",
+          "optional": true,
+          "description": "When true, a `\"bar\"` dock hides itself off the edge and slides back in\nonly while the pointer is at that edge or over the bar, the Windows\n\"Automatically hide the taskbar\" behavior. While hidden it reserves no\nwork area, so windows fill the space and the bar overlays them on reveal.\nOptional, defaults to false. Ignored by the floating dock.\nSource: https://support.microsoft.com/en-us/windows/customize-the-taskbar-in-windows-0657a50f-0cc7-dbfd-ae6b-05020b195b07"
+        },
+        {
+          "name": "dockTileSize",
+          "type": "number",
+          "optional": true,
+          "description": "Resting size in px of a dock tile/button, set per platform to match its\nreference: the floating macOS dock tile (~56), the Windows taskbar button\n(~40, for 24px icons), or the Ubuntu dock tile (~56, for ~46px icons). A\n`\"bar\"` dock derives its thickness (taskbar height / dock width) from this.\nOptional; defaults to the viewport metric for the dock form, and compact\nviewports shrink it."
+        },
+        {
+          "name": "dockSmallButtons",
+          "type": "\"always\" | \"when-full\" | \"never\"",
+          "optional": true,
+          "description": "The Windows \"Show smaller taskbar buttons\" control (Settings >\nPersonalization > Taskbar > Taskbar behaviors). `\"always\"` is the compact\ntaskbar: smaller icons and a shorter bar (48 -> 32px on Windows), so the\nwork area grows. `\"when-full\"` keeps the bar height and drops to small\nbuttons only while the icon run would overflow the bar, the Windows\ndefault. `\"never\"` (the library default) keeps full size. Ignored by the\nfloating dock.\nSource: https://blogs.windows.com/windows-insider/2026/05/15/improving-windows-quality-making-taskbar-and-start-more-personal/"
+        },
+        {
+          "name": "dockCombineButtons",
+          "type": "\"always\" | \"when-full\" | \"never\"",
+          "optional": true,
+          "description": "The Windows \"Combine taskbar buttons and hide labels\" control. With\n`\"never\"`, every running app's button shows the app name beside its icon\nas a separate labeled button, including on a vertical taskbar, which\nwidens to fit the labeled rows (the May 2026 Insider behavior).\n`\"when-full\"` keeps labels until the run would overflow the bar, then\ndrops them (horizontal bars only; a vertical bar cannot grow and shrink\nits reservation dynamically, so it stays icon-only). `\"always\"` (the\ndefault) is the icon-only Windows 11 look. Ignored by the floating dock.\nSource: https://blogs.windows.com/windows-insider/2026/05/15/improving-windows-quality-making-taskbar-and-start-more-personal/"
+        },
+        {
+          "name": "dockIconScale",
+          "type": "number",
+          "optional": true,
+          "description": "Icon glyph size as a fraction of the tile (0..1). Windows taskbar icons sit\nnear 0.6 (24px in a 40px tile); Ubuntu dock icons nearly fill the tile\n(~0.82); macOS ~0.6. Optional, defaults to 0.5."
+        },
+        {
+          "name": "menuBarHeight",
+          "type": "number",
+          "optional": true,
+          "description": "Top menu bar height in px, per platform: macOS 24, the GNOME top bar ~30.\nOptional, defaults to 24. Ignored unless `menuBar` is `\"top\"`."
+        },
+        {
+          "name": "menuBarStyle",
+          "type": "\"translucent\" | \"transparent\"",
+          "optional": true,
+          "description": "Top menu bar material. `\"translucent\"` (default) paints the bar with the\ntheme surface and blur; `\"transparent\"` makes it invisible (no fill, blur,\nor hairline) so the wallpaper shows through, the macOS Tahoe default.\nIgnored unless `menuBar` is `\"top\"`."
+        },
+        {
+          "name": "liquidGlass",
+          "type": "boolean",
+          "optional": true,
+          "description": "Opt-in Liquid Glass refraction (Tahoe). When on, supported browsers warp the\nbackdrop with an SVG displacement filter instead of only blurring it. This\nis **Chromium-only** (Safari/Firefox do not expose SVG filters in\n`backdrop-filter`) and is feature-detected at runtime: unsupported browsers\nand SSR fall back to the plain blur. Off by default; experimental."
+        },
+        {
+          "name": "iconStyle",
+          "type": "string",
+          "optional": true,
+          "description": "Icon style this theme requests for app icons (e.g. `\"fluent\"` on Windows,\n`\"macos\"`, `\"gnome\"`). An app's `icons[iconStyle]` is used when present,\notherwise its default `icon`. Optional; when unset every app uses `icon`."
+        },
+        {
+          "name": "startMenuSize",
+          "type": "\"auto\" | \"small\" | \"large\"",
+          "optional": true,
+          "description": "Start menu size (Settings > Personalization > Start). \"small\" is the\n6-column grid, \"large\" the 8-column one of the redesigned Windows 11\nStart, and \"auto\" (the Windows default) picks between them from the\nviewport: large on a roomy screen, small on a narrow one. Optional,\ndefaults to \"auto\". Read by the `\"menu\"` launcher only.\nSources: https://blogs.windows.com/windows-insider/2026/05/15/improving-windows-quality-making-taskbar-and-start-more-personal/ ;\nhttps://www.thurrott.com/windows/windows-11/336873/hands-on-the-new-windows-11-start-menu"
+        },
+        {
+          "name": "startMenuPinned",
+          "type": "boolean",
+          "optional": true,
+          "description": "Show the Start menu's Pinned section. When off, the menu opens straight\ninto the All apps list (when that is shown). Optional, defaults to true.\nOne of the independent section toggles from the May 2026 Insider post."
+        },
+        {
+          "name": "startMenuRecent",
+          "type": "boolean",
+          "optional": true,
+          "description": "Show the Start menu's Recent section (recently used apps and files).\nOptional, defaults to true."
+        },
+        {
+          "name": "startMenuRecentFiles",
+          "type": "boolean",
+          "optional": true,
+          "description": "Show recently used files inside the Recent section. The separate file\ncontrol from the May 2026 post: turning it off hides file rows without\nhiding recently used apps. Optional, defaults to true. Ignored when\n`startMenuRecent` is false."
+        },
+        {
+          "name": "startMenuAllApps",
+          "type": "boolean",
+          "optional": true,
+          "description": "Show the Start menu's All apps list (and the button leading to it).\nOptional, defaults to true."
+        },
+        {
+          "name": "startMenuProfile",
+          "type": "boolean",
+          "optional": true,
+          "description": "Show the user name and profile picture in the Start menu footer. The\nMay 2026 privacy option hides them while keeping the power button.\nOptional, defaults to true."
+        },
+        {
+          "name": "launcherIcon",
+          "type": "\"windows\" | \"grid\" | \"dots\" | \"ubuntu\"",
+          "optional": true,
+          "description": "Glyph drawn on the dock launcher button, overriding the default derived from\n`launcher`. `\"windows\"` is the four-pane Start mark, `\"grid\"` the GNOME\n9-dot app grid, `\"dots\"` the neutral 2x2, and `\"ubuntu\"` the Ubuntu Circle\nof Friends (current Ubuntu themes its Show Applications button with the\ndistro logo rather than the upstream grid). Optional; defaults to the glyph\nfor the active launcher."
+        },
+        {
+          "name": "launcherIconSrc",
+          "type": "string",
+          "optional": true,
+          "description": "URL of a consumer-supplied launcher-button icon (e.g. the real Ubuntu\nShow Applications glyph). When set it takes precedence over `launcherIcon`\nand is rendered as a symbolic mask recolored to the chrome foreground, so a\nmonochrome SVG inherits the theme's text color. Themes do not bundle assets;\nthe consumer passes the path, the same split as `wallpaper.src`."
+        }
+      ]
+    },
+    "CustomizableField": {
+      "name": "CustomizableField",
+      "package": "@react-ui-os/core",
+      "sourceFile": "packages/core/src/types.ts",
+      "kind": "alias",
+      "aliasOf": "| ColorFromPaletteField\n  | ImagePickField\n  | RangeField\n  | SelectField\n  | ToggleField"
+    },
+    "ColorFromPaletteField": {
+      "name": "ColorFromPaletteField",
+      "package": "@react-ui-os/core",
+      "sourceFile": "packages/core/src/types.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "kind",
+          "type": "\"color-from-palette\"",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "string[]",
+          "optional": false,
+          "description": "Hex / CSS color strings the user picks from."
+        }
+      ]
+    },
+    "RangeField": {
+      "name": "RangeField",
+      "package": "@react-ui-os/core",
+      "sourceFile": "packages/core/src/types.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "kind",
+          "type": "\"range\"",
+          "optional": false
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "optional": true,
+          "description": "Optional unit suffix shown next to the numeric readout."
+        }
+      ]
+    },
+    "SelectField": {
+      "name": "SelectField",
+      "package": "@react-ui-os/core",
+      "sourceFile": "packages/core/src/types.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "kind",
+          "type": "\"select\"",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "Array<{ value: string; label: string }>",
+          "optional": false
+        }
+      ]
+    },
+    "ToggleField": {
+      "name": "ToggleField",
+      "package": "@react-ui-os/core",
+      "sourceFile": "packages/core/src/types.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "kind",
+          "type": "\"toggle\"",
+          "optional": false
+        }
+      ]
+    },
+    "ImagePickField": {
+      "name": "ImagePickField",
+      "package": "@react-ui-os/core",
+      "sourceFile": "packages/core/src/types.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "kind",
+          "type": "\"image-pick\"",
+          "optional": false
+        },
+        {
+          "name": "options",
+          "type": "Array<{ src: string; label: string }>",
+          "optional": false
+        }
+      ]
+    },
+    "StorageAdapter": {
+      "name": "StorageAdapter",
+      "package": "@react-ui-os/core",
+      "sourceFile": "packages/core/src/storage/types.ts",
+      "kind": "interface",
+      "description": "Abstract storage backend. The library ships a localStorage adapter and\naccepts custom ones for products that want server-side persistence or\ncross-device sync.",
+      "fields": [
+        {
+          "name": "get",
+          "type": "<T = unknown>(key: string) => T | null",
+          "optional": false
+        },
+        {
+          "name": "set",
+          "type": "<T>(key: string, value: T) => void",
+          "optional": false
+        },
+        {
+          "name": "remove",
+          "type": "(key: string) => void",
+          "optional": false
+        },
+        {
+          "name": "subscribe",
+          "type": "(listener: (key: string) => void) => () => void",
+          "optional": false,
+          "description": "Notify a listener whenever a stored value changes. Returns an unsubscribe\nfunction. Listeners receive the unprefixed key."
+        }
+      ]
+    },
+    "SpotlightResult": {
+      "name": "SpotlightResult",
+      "package": "@react-ui-os/desktop",
+      "sourceFile": "packages/desktop/src/spotlight-sources.ts",
+      "kind": "interface",
+      "description": "One result row contributed by a Spotlight source. Sources are how features\noutside the apps registry and the system-window registry surface in the\nCmd-K palette: recently opened docs pages, presets, downloads, bookmarks,\nor anything else the consumer wants to make findable.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "optional": false,
+          "description": "Stable id used as the React key and the dedup token."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": false,
+          "description": "Visible row label."
+        },
+        {
+          "name": "tagline",
+          "type": "string",
+          "optional": true,
+          "description": "Optional one-line subtitle on the right."
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "optional": true,
+          "description": "Accent color tinting the row's tile gradient."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Optional icon node rendered inside the tile."
+        },
+        {
+          "name": "kindLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Source-side label such as \"Doc · Spotlight\", \"Preset · Tubes\"."
+        },
+        {
+          "name": "onActivate",
+          "type": "() => void",
+          "optional": false,
+          "description": "What to do when the row is activated (Enter or click)."
+        }
+      ]
+    },
+    "SpotlightSource": {
+      "name": "SpotlightSource",
+      "package": "@react-ui-os/desktop",
+      "sourceFile": "packages/desktop/src/spotlight-sources.ts",
+      "kind": "alias",
+      "description": "A Spotlight source returns the current set of results for a given query.\nReceives the raw query string (lowercased, trimmed) and returns the rows\nto merge into the Spotlight panel. Returning an empty array when the\nquery doesn't apply is the convention.",
+      "aliasOf": "(query: string) => SpotlightResult[]"
+    },
+    "RecentItem": {
+      "name": "RecentItem",
+      "package": "@react-ui-os/desktop",
+      "sourceFile": "packages/desktop/src/recents.ts",
+      "kind": "interface",
+      "description": "One row in the Start menu's \"Recent\" section. Windows 11's redesigned Start\nrenames \"Recommended\" to \"Recent\" and fills it with recently installed apps\nand recently used files. The apps half comes from the window manager's own\nrecency; these sources contribute the files half: notes, documents,\ndownloads, presets, whatever the consumer's apps touch and persist.\nSource: https://blogs.windows.com/windows-insider/2026/05/15/improving-windows-quality-making-taskbar-and-start-more-personal/",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "optional": false,
+          "description": "Stable id within the source; the menu keys rows by source id plus this."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": false,
+          "description": "Visible row label, e.g. the document title."
+        },
+        {
+          "name": "timestamp",
+          "type": "number",
+          "optional": false,
+          "description": "Epoch ms of last use. The section orders newest first."
+        },
+        {
+          "name": "kindLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Type label under the name (\"Note\", \"Download\")."
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "optional": true,
+          "description": "Accent color tinting the row's tile gradient."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Optional icon node rendered inside the tile."
+        },
+        {
+          "name": "onActivate",
+          "type": "() => void",
+          "optional": false,
+          "description": "What to do when the row is activated (Enter or click)."
+        }
+      ]
+    },
+    "RecentsSource": {
+      "name": "RecentsSource",
+      "package": "@react-ui-os/desktop",
+      "sourceFile": "packages/desktop/src/recents.ts",
+      "kind": "alias",
+      "description": "A recents source returns its current items each time the Start menu opens.\nRead your own store inside the function so the rows are always fresh; the\nregistry never caches results.",
+      "aliasOf": "() => RecentItem[]"
+    }
+  }
+}

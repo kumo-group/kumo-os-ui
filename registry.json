@@ -1,0 +1,123 @@
+{
+  "name": "react-ui-os",
+  "homepage": "https://saschb2b.github.io/react-ui-os",
+  "apps": [
+    {
+      "id": "notes",
+      "name": "Notes",
+      "description": "A two-pane plain-text notes app with persistence. The first line of each note becomes its title.",
+      "category": "productivity",
+      "accent": "#f59e0b",
+      "export": "notesApp",
+      "dependencies": [
+        "@react-ui-os/core",
+        "@react-ui-os/desktop",
+        "@react-ui-os/icons"
+      ],
+      "dir": "packages/example-apps/src/notes",
+      "files": ["index.tsx", "notes-store.ts"]
+    },
+    {
+      "id": "calculator",
+      "name": "Calculator",
+      "description": "A macOS-style calculator with a real arithmetic engine: keyboard input, percent, and sign flip.",
+      "category": "utilities",
+      "accent": "#22c55e",
+      "export": "calculatorApp",
+      "dependencies": [
+        "@react-ui-os/core",
+        "@react-ui-os/desktop",
+        "@react-ui-os/icons"
+      ],
+      "dir": "packages/example-apps/src/calculator",
+      "files": ["index.tsx", "Calculator.tsx", "calc-engine.ts"]
+    },
+    {
+      "id": "clock",
+      "name": "Clock",
+      "description": "World clock, stopwatch, and timer in one window, each its own tab.",
+      "category": "utilities",
+      "accent": "#f97316",
+      "export": "clockApp",
+      "dependencies": [
+        "@react-ui-os/core",
+        "@react-ui-os/desktop",
+        "@react-ui-os/icons"
+      ],
+      "dir": "packages/example-apps/src/clock",
+      "files": [
+        "index.tsx",
+        "WorldClock.tsx",
+        "Stopwatch.tsx",
+        "Timer.tsx",
+        "format.ts"
+      ]
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar",
+      "description": "A month-view calendar with persisted events. Click a day to add, edit, or remove an event.",
+      "category": "productivity",
+      "accent": "#ef4444",
+      "export": "calendarApp",
+      "dependencies": [
+        "@react-ui-os/core",
+        "@react-ui-os/desktop",
+        "@react-ui-os/icons"
+      ],
+      "dir": "packages/example-apps/src/calendar",
+      "files": ["index.tsx", "CalendarContent.tsx", "calendar-store.ts"]
+    },
+    {
+      "id": "reminders",
+      "name": "Reminders",
+      "description": "A checklist app with persistence. Add items, check them off, and clear the completed ones.",
+      "category": "productivity",
+      "accent": "#fb7185",
+      "export": "remindersApp",
+      "dependencies": [
+        "@react-ui-os/core",
+        "@react-ui-os/desktop",
+        "@react-ui-os/icons"
+      ],
+      "dir": "packages/example-apps/src/reminders",
+      "files": ["index.tsx", "RemindersContent.tsx", "reminders-store.ts"]
+    },
+    {
+      "id": "sketch",
+      "name": "Sketch",
+      "description": "A canvas drawing pad with a brush, eraser, color swatches, and adjustable stroke width.",
+      "category": "creative",
+      "accent": "#a855f7",
+      "export": "sketchApp",
+      "dependencies": [
+        "@react-ui-os/core",
+        "@react-ui-os/desktop",
+        "@react-ui-os/icons"
+      ],
+      "dir": "packages/example-apps/src/sketch",
+      "files": [
+        "index.tsx",
+        "SketchContent.tsx",
+        "Toolbar.tsx",
+        "tool-icons.tsx",
+        "useSketchCanvas.ts"
+      ]
+    },
+    {
+      "id": "terminal",
+      "name": "Terminal",
+      "description": "A small command shell with a working command set, history, and tab completion.",
+      "category": "developer",
+      "accent": "#06b6d4",
+      "export": "terminalApp",
+      "dependencies": [
+        "@react-ui-os/core",
+        "@react-ui-os/desktop",
+        "@react-ui-os/icons"
+      ],
+      "dir": "packages/example-apps/src/terminal",
+      "files": ["index.tsx", "Terminal.tsx", "shell.ts"]
+    }
+  ]
+}

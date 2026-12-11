@@ -1,0 +1,36 @@
+{
+  "name": "playground",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@react-ui-os/core": "workspace:*",
+    "@react-ui-os/demo": "workspace:*",
+    "@react-ui-os/desktop": "workspace:*",
+    "@react-ui-os/example-apps": "workspace:*",
+    "@react-ui-os/icons": "workspace:*",
+    "@react-ui-os/theme-macos": "workspace:*",
+    "@react-ui-os/theme-ubuntu": "workspace:*",
+    "@react-ui-os/theme-windows": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.7",
+    "@rolldown/plugin-babel": "^0.2.3",
+    "@types/babel__core": "^7.20.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "typescript": "^6.0.0",
+    "vite": "^8.0.0"
+  }
+}

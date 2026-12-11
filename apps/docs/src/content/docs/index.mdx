@@ -1,0 +1,79 @@
+---
+title: react-ui-os
+description: A React component library that ships a working OS-style desktop in one line.
+template: splash
+hero:
+  tagline: A real desktop OS in one React component.
+---
+
+import LandingNav from "~/components/LandingNav.astro";
+import Highlights from "~/components/Highlights.astro";
+import LandingSection from "~/components/LandingSection.astro";
+import ThemeShowcase from "~/components/ThemeShowcase.astro";
+import FeatureGrid from "~/components/FeatureGrid.astro";
+import CtaBand from "~/components/CtaBand.astro";
+
+<LandingNav />
+
+<Highlights />
+
+<LandingSection
+  id="one-object"
+  eyebrow="The contract"
+  title="You register apps. The library composes the system."
+  sub="An app is one object. Register it and it appears in the dock, the menu bar, Spotlight, and the keyboard shortcuts at once, with nothing else to wire."
+  link="Five minutes to a desktop"
+  linkHref="/quickstart/"
+>
+
+```tsx
+import { Desktop } from "@react-ui-os/desktop";
+import { macosTheme } from "@react-ui-os/theme-macos";
+
+const apps = [{ id: "notes", name: "Notes", content: () => <h1>Hello, desktop.</h1> }];
+
+<Desktop apps={apps} theme={macosTheme} />;
+```
+
+</LandingSection>
+
+<ThemeShowcase />
+
+<LandingSection
+  id="your-theme"
+  eyebrow="Make it yours"
+  title="The clones are reference themes, not the ceiling."
+  sub="A theme is one plain-data object: palette, shape, motion, blur, wallpaper, chrome. Put the dock on the left, drop the menu bar, round the windows, pick your accent. Start from a shipped theme and change what you disagree with, or click one together on a live desktop and copy the file out."
+  cta="Open the theme editor"
+  ctaHref="/theme-editor/"
+  link="Writing a theme"
+  linkHref="/themes/writing/"
+/>
+
+<LandingSection
+  id="apps"
+  eyebrow="App Store"
+  title="Install an app, own the files."
+  sub="Apps are not bundled into the library. The CLI copies an app's source into your codebase, so you can edit everything after install. Notes, Calculator, Clock, Calendar, Reminders, Sketch, and Terminal are in the registry today; host your own registry to publish more."
+  cta="Browse the App Store"
+  ctaHref="/app-store/"
+  link="Publish your own"
+  linkHref="/app-store/publish/"
+>
+
+```bash
+npx @react-ui-os/cli add notes
+```
+
+</LandingSection>
+
+<LandingSection
+  id="everything"
+  eyebrow="Also in the box"
+  title="The rest of an OS."
+  sub="A desktop is more than windows. These ship wired together and reachable from the same App registry."
+>
+  <FeatureGrid />
+</LandingSection>
+
+<CtaBand />
