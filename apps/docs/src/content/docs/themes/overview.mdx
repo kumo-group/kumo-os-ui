@@ -1,6 +1,6 @@
 ---
 title: Overview
-description: The skeleton is one thing. The look is a theme. react-ui-os ships three reference themes that clone macOS, Windows, and Ubuntu, and you can write your own.
+description: The skeleton is one thing. The look is a theme. kumo-os-ui ships three reference themes that clone macOS, Windows, and Ubuntu, and you can write your own.
 sidebar:
   order: 1
 ---
@@ -57,9 +57,9 @@ A few more `chrome` tokens dress the top bar. `menuBarClock` places the clock `"
 
 | Package                      | Stance                                                                                                                                                                                                                                                                   |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `@react-ui-os/theme-macos`   | macOS clone. Traffic lights, a floating dock with a fisheye, a translucent top menu bar, the Tahoe wallpaper. Light and dark appearance, following the system by default. With no wallpaper it doubles as the bare skeleton. Call `createMacosTheme({ wallpaperSrc })`.  |
-| `@react-ui-os/theme-windows` | Windows clone. Caption-button window controls, a bottom taskbar that does not magnify, a Start launcher, no menu bar. Light and dark (Mica) appearance, following the system by default. Exercises `chrome.windowControls: "windows"` and `motion.dockMagnification: 1`. |
-| `@react-ui-os/theme-ubuntu`  | Ubuntu (GNOME) clone. Yaru palette (light and dark, following the system by default), Ubuntu orange, a left bar dock, round symbolic window controls, a centered clock, and a Quick Settings popover. The only theme that pairs a top menu bar with a left dock.         |
+| `@kumo-group/os-ui-theme-macos`   | macOS clone. Traffic lights, a floating dock with a fisheye, a translucent top menu bar, the Tahoe wallpaper. Light and dark appearance, following the system by default. With no wallpaper it doubles as the bare skeleton. Call `createMacosTheme({ wallpaperSrc })`.  |
+| `@kumo-group/os-ui-theme-windows` | Windows clone. Caption-button window controls, a bottom taskbar that does not magnify, a Start launcher, no menu bar. Light and dark (Mica) appearance, following the system by default. Exercises `chrome.windowControls: "windows"` and `motion.dockMagnification: 1`. |
+| `@kumo-group/os-ui-theme-ubuntu`  | Ubuntu (GNOME) clone. Yaru palette (light and dark, following the system by default), Ubuntu orange, a left bar dock, round symbolic window controls, a centered clock, and a Quick Settings popover. The only theme that pairs a top menu bar with a left dock.         |
 
 The same components, in the macOS stance: traffic-light windows, a floating dock with a fisheye, a translucent menu bar, on the Tahoe wallpaper.
 
@@ -127,9 +127,9 @@ To let the end user choose a wallpaper, pass `wallpaperOptions` (a list of `{ sr
 ## Picking a theme
 
 ```tsx
-import { macosTheme, createMacosTheme } from "@react-ui-os/theme-macos";
-import { createWindowsTheme } from "@react-ui-os/theme-windows";
-import { createUbuntuTheme } from "@react-ui-os/theme-ubuntu";
+import { macosTheme, createMacosTheme } from "@kumo-group/os-ui-theme-macos";
+import { createWindowsTheme } from "@kumo-group/os-ui-theme-windows";
+import { createUbuntuTheme } from "@kumo-group/os-ui-theme-ubuntu";
 
 // Build-time choice. Swap the right side for whichever stance fits.
 const theme = createMacosTheme({ wallpaperSrc: "/macos-wallpaper.jpg" });

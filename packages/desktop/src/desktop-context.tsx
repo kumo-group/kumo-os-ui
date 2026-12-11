@@ -16,12 +16,12 @@ import type {
   SettingsPrefs,
   StorageAdapter,
   ThemeAppearance,
-} from "@react-ui-os/core";
+} from "@kumo-group/os-ui-core";
 import {
   applyAppearance,
   applyPrefs,
   createLocalStorageAdapter,
-} from "@react-ui-os/core";
+} from "@kumo-group/os-ui-core";
 
 const DARK_QUERY = "(prefers-color-scheme: dark)";
 

@@ -139,7 +139,7 @@ function normalizeRegistry(raw: RawRegistry, baseDir: string | null): Registry {
         }
         if (baseDir === null) {
           throw new Error(
-            `app "${app.id}" lists files without content. Build the registry first with: react-ui-os build`,
+            `app "${app.id}" lists files without content. Build the registry first with: kumo-os-ui build`,
           );
         }
         return {
@@ -335,7 +335,7 @@ function lookupApp(registry: Registry, id: string): App | undefined {
       registry.apps.map((a) => a.id),
     );
     console.error(
-      `${red("error")}: unknown app ${bold(id)}.${hint ? ` Did you mean ${bold(hint)}?` : ""} Run ${bold("react-ui-os list")} to see what is available.`,
+      `${red("error")}: unknown app ${bold(id)}.${hint ? ` Did you mean ${bold(hint)}?` : ""} Run ${bold("kumo-os-ui list")} to see what is available.`,
     );
   }
   return app;
@@ -347,7 +347,7 @@ const formatSize = (bytes: number) =>
 function add(args: Args, registry: Registry): number {
   if (args.positionals.length === 0) {
     console.error(
-      `${red("error")}: name at least one app, e.g. ${bold("react-ui-os add notes")}`,
+      `${red("error")}: name at least one app, e.g. ${bold("kumo-os-ui add notes")}`,
     );
     return 1;
   }
@@ -435,7 +435,7 @@ function add(args: Args, registry: Registry): number {
 function info(args: Args, registry: Registry): number {
   if (args.positionals.length === 0) {
     console.error(
-      `${red("error")}: name at least one app, e.g. ${bold("react-ui-os info notes")}`,
+      `${red("error")}: name at least one app, e.g. ${bold("kumo-os-ui info notes")}`,
     );
     return 1;
   }
@@ -463,7 +463,7 @@ function info(args: Args, registry: Registry): number {
       console.log(`    ${f.name} ${dim(formatSize(f.content.length))}`);
     }
     console.log("");
-    console.log(`${dim("Install it with")} ${bold(`react-ui-os add ${app.id}`)}`);
+    console.log(`${dim("Install it with")} ${bold(`kumo-os-ui add ${app.id}`)}`);
   }
   return failed ? 1 : 0;
 }
@@ -482,7 +482,7 @@ function list(registry: Registry): number {
   }
   console.log("");
   console.log(
-    `${dim("Inspect one with")} ${bold("react-ui-os info <id>")}${dim(", add it with")} ${bold("react-ui-os add <id>")}`,
+    `${dim("Inspect one with")} ${bold("kumo-os-ui info <id>")}${dim(", add it with")} ${bold("kumo-os-ui add <id>")}`,
   );
   return 0;
 }
@@ -510,7 +510,7 @@ function build(args: Args): number {
     );
     console.log(
       dim(
-        `  host this file and install from it: react-ui-os add <id> --registry <url>`,
+        `  host this file and install from it: kumo-os-ui add <id> --registry <url>`,
       ),
     );
   }
@@ -519,10 +519,10 @@ function build(args: Args): number {
 
 function help(): void {
   console.log(`
-${bold("react-ui-os")} - install react-ui-os apps into your project
+${bold("kumo-os-ui")} - install kumo-os-ui apps into your project
 
 ${bold("Usage")}
-  react-ui-os <command> [options]
+  kumo-os-ui <command> [options]
 
 ${bold("Commands")}
   add <id...>     Copy one or more apps into your project
@@ -540,10 +540,10 @@ ${bold("Options")}
   -v, --version               Show the version
 
 ${bold("Examples")}
-  npx @react-ui-os/cli add notes
-  npx @react-ui-os/cli list --registry https://acme.com/registry.json
-  npx @react-ui-os/cli add weather --registry https://acme.com/registry.json
-  npx @react-ui-os/cli build registry.json --out public/registry.json
+  npx @kumo-group/os-ui-cli add notes
+  npx @kumo-group/os-ui-cli list --registry https://acme.com/registry.json
+  npx @kumo-group/os-ui-cli add weather --registry https://acme.com/registry.json
+  npx @kumo-group/os-ui-cli build registry.json --out public/registry.json
 `);
 }
 
@@ -581,7 +581,7 @@ export async function run(argv: string[]): Promise<number> {
       default: {
         const hint = closest(args.command, ["add", "list", "info", "build"]);
         console.error(
-          `${red("error")}: unknown command ${bold(args.command)}.${hint ? ` Did you mean ${bold(hint)}?` : ""} Run ${bold("react-ui-os --help")}.`,
+          `${red("error")}: unknown command ${bold(args.command)}.${hint ? ` Did you mean ${bold(hint)}?` : ""} Run ${bold("kumo-os-ui --help")}.`,
         );
         return 1;
       }

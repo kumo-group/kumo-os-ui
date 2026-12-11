@@ -1,11 +1,11 @@
-# @react-ui-os/theme-macos
+# @kumo-group/os-ui-theme-macos
 
 The macOS theme: traffic lights, a floating dock with the fisheye, a
 translucent top menu bar, light and dark appearances modeled on Tahoe.
 
 ```tsx
-import { Desktop } from "@react-ui-os/desktop";
-import { createMacosTheme } from "@react-ui-os/theme-macos";
+import { Desktop } from "@kumo-group/os-ui-desktop";
+import { createMacosTheme } from "@kumo-group/os-ui-theme-macos";
 
 const theme = createMacosTheme({
   wallpaperSrc: "/wallpapers/tahoe-day.jpg",
@@ -26,7 +26,7 @@ for a zero-config drop-in.
 - `wallpaperOptions`: enables the wallpaper picker in Settings > Appearance.
 - `liquidGlass`: opt-in Tahoe refraction on Chromium; others fall back to blur.
 
-A theme is pure data (`OsTheme` from `@react-ui-os/core`): palette, shape,
+A theme is pure data (`OsTheme` from `@kumo-group/os-ui-core`): palette, shape,
 motion, blur, elevation, chrome, plus a `customizable` block that declares
 which tokens end users may tweak from the Settings window. Values are sourced
 from the platform being imitated; sources are cited in the code.

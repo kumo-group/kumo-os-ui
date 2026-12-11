@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import type { WindowPayload } from "@react-ui-os/core";
-import { useWindowManager } from "@react-ui-os/core";
+import type { WindowPayload } from "@kumo-group/os-ui-core";
+import { useWindowManager } from "@kumo-group/os-ui-core";
 import {
   nextCascadeIndex,
   pickInitialBounds,
@@ -8,8 +8,8 @@ import {
   useApps,
   useDesktopContext,
   useTheme,
-} from "@react-ui-os/desktop";
-import { listNotes, noteTitle } from "@react-ui-os/example-apps";
+} from "@kumo-group/os-ui-desktop";
+import { listNotes, noteTitle } from "@kumo-group/os-ui-example-apps";
 import { listRecents } from "./recents";
 
 /**

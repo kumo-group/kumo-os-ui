@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ComponentType } from "react";
-import type { OsTheme } from "@react-ui-os/core";
+import type { OsTheme } from "@kumo-group/os-ui-core";
 import { resolveAppIcon } from "../src/util/app-icon";
 
 // Distinct stand-ins; identity is all the resolver cares about.

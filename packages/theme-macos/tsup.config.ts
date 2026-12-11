@@ -6,6 +6,6 @@ export default defineConfig({
   dts: true,
   clean: true,
   sourcemap: true,
-  external: ["react", "@react-ui-os/core"],
+  external: ["react", "@kumo-group/os-ui-core"],
   outDir: "dist",
 });

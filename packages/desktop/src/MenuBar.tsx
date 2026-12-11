@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { notify, useNotifications, useWindowManager } from "@react-ui-os/core";
+import { notify, useNotifications, useWindowManager } from "@kumo-group/os-ui-core";
 import { useApp, useApps, useTheme } from "./desktop-context";
 import { openContextMenu, type ContextMenuItem } from "./context-menu";
 import {
@@ -66,7 +66,7 @@ export function MenuBar({ brand }: { brand?: string }) {
           onSelect: () =>
             notify({
               title: brand,
-              body: "An OS-style desktop, built with react-ui-os.",
+              body: "An OS-style desktop, built with kumo-os-ui.",
               level: "info",
             }),
         },
@@ -253,7 +253,7 @@ function AppMenus({
           onSelect: () =>
             notify({
               title: name,
-              body: `${name}, running on react-ui-os.`,
+              body: `${name}, running on kumo-os-ui.`,
               level: "info",
             }),
         },

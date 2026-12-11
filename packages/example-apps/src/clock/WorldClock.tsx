@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
-import { useTheme } from "@react-ui-os/desktop";
+import { useTheme } from "@kumo-group/os-ui-desktop";
 
 /**
  * World Clock tab. Mirrors the iOS Clock app: each row shows a city, its

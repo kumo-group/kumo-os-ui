@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { App, OsTheme, WindowPayload } from "@react-ui-os/core";
+import type { App, OsTheme, WindowPayload } from "@kumo-group/os-ui-core";
 import { clamp, clampWindowToWorkArea } from "../src/util/clamp";
 import { pickInitialBounds } from "../src/util/initial-bounds";
 

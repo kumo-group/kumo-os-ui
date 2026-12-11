@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
-import type { OsTheme } from "@react-ui-os/core";
-import { setPath } from "@react-ui-os/core";
-import { Desktop } from "@react-ui-os/desktop";
+import type { OsTheme } from "@kumo-group/os-ui-core";
+import { setPath } from "@kumo-group/os-ui-core";
+import { Desktop } from "@kumo-group/os-ui-desktop";
 import {
   buildDemoTheme,
   demoWallpapers,
   type DemoThemeChoice,
-} from "@react-ui-os/demo";
-import { createMacosTheme } from "@react-ui-os/theme-macos";
+} from "@kumo-os-ui/demo";
+import { createMacosTheme } from "@kumo-group/os-ui-theme-macos";
 import { docsApps } from "../playground/apps";
 import {
   ColorField,

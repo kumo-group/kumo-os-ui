@@ -9,7 +9,7 @@ import {
   type ComponentType,
   type ReactNode,
 } from "react";
-import { useWindowManager, type OpenWindow } from "@react-ui-os/core";
+import { useWindowManager, type OpenWindow } from "@kumo-group/os-ui-core";
 import { useApps, useTheme } from "./desktop-context";
 import { MISSION_CONTROL_TOGGLE_EVENT } from "./events";
 import { getSystemWindow, resolveSystemWindowName } from "./system-windows";

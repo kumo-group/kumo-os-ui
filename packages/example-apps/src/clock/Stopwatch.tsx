@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { useTheme } from "@react-ui-os/desktop";
+import { useTheme } from "@kumo-group/os-ui-desktop";
 import { formatStopwatch } from "./format";
 
 /**

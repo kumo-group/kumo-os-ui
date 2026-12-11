@@ -1,14 +1,14 @@
 {
-  "name": "@react-ui-os/theme-windows",
-  "version": "0.0.0",
-  "private": true,
-  "description": "Windows 11 theme for react-ui-os: caption buttons, taskbar, Start menu, Fluent shape and motion.",
+  "name": "@kumo-group/os-ui-theme-windows",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Windows 11 theme for kumo-os-ui: caption buttons, taskbar, Start menu, Fluent shape and motion.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/saschb2b/react-ui-os.git",
+    "url": "git+https://github.com/kumo-group/kumo-os-ui.git",
     "directory": "packages/theme-windows"
   },
-  "homepage": "https://saschb2b.github.io/react-ui-os",
+  "homepage": "https://github.com/kumo-group/kumo-os-ui#readme",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -40,11 +40,15 @@
     "test": "vitest run"
   },
   "peerDependencies": {
-    "@react-ui-os/core": "workspace:*"
+    "@kumo-group/os-ui-core": "workspace:*"
   },
   "devDependencies": {
-    "@react-ui-os/core": "workspace:*",
+    "@kumo-group/os-ui-core": "workspace:*",
     "typescript": "^6.0.0",
     "vitest": "^3.0.0"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   }
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import type { App, OsTheme, StorageAdapter } from "@react-ui-os/core";
+import type { App, OsTheme, StorageAdapter } from "@kumo-group/os-ui-core";
 import { DesktopProvider } from "./DesktopProvider";
 import { Wallpaper } from "./Wallpaper";
 import { MenuBar } from "./MenuBar";

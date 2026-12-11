@@ -10,7 +10,7 @@ import {
   type MouseEvent as ReactMouseEvent,
   type ReactNode,
 } from "react";
-import { notify, useWindowManager } from "@react-ui-os/core";
+import { notify, useWindowManager } from "@kumo-group/os-ui-core";
 import { useApps, useDesktopContext, useTheme } from "../desktop-context";
 import { resolveAppIcon } from "../util/app-icon";
 import { SpacesBar } from "../spaces-bar";

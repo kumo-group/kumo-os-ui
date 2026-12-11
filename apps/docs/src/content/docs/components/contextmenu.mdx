@@ -23,7 +23,7 @@ import {
   openContextMenu,
   closeContextMenu,
   type ContextMenuItem,
-} from "@react-ui-os/desktop";
+} from "@kumo-group/os-ui-desktop";
 ```
 
 `<Desktop>` mounts `<ContextMenu />` and `<DesktopBackdrop />` for you. Mount them yourself only when composing your own layout from `<DesktopProvider>`.
@@ -100,7 +100,7 @@ Wraps a single child. The wrapped element gets an `onContextMenu` handler that o
 Right-clicking the desktop background opens a built-in menu via [`<DesktopBackdrop>`](/api/desktopbackdrop/). Customize it without rebuilding the rest:
 
 ```tsx
-import { DesktopBackdrop, type ContextMenuItem } from "@react-ui-os/desktop";
+import { DesktopBackdrop, type ContextMenuItem } from "@kumo-group/os-ui-desktop";
 
 const extraItems: ContextMenuItem[] = [
   { label: "Change wallpaper…", onSelect: openWallpaperPicker },

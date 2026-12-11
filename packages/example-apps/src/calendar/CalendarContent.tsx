@@ -10,7 +10,7 @@ import {
   type CSSProperties,
   type KeyboardEvent,
 } from "react";
-import { useApp, useDesktopContext, useTheme } from "@react-ui-os/desktop";
+import { useApp, useDesktopContext, useTheme } from "@kumo-group/os-ui-desktop";
 import {
   addEvent,
   CALENDAR_STORAGE_KEY,

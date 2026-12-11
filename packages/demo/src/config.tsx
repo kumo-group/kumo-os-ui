@@ -3,17 +3,17 @@
 /**
  * Shared demo configuration for the playground and the docs embed, so the two
  * surfaces stay in sync from one source instead of drifting copies. Everything
- * here is parameterized by `assetBase` ("/" for the playground, "/react-ui-os/"
+ * here is parameterized by `assetBase` ("/" for the playground, "/kumo-os-ui/"
  * for the docs deploy) since each app serves its own `public/` under a
  * different path.
  */
 import type { ComponentType } from "react";
 import { useState } from "react";
-import type { App, OsTheme } from "@react-ui-os/core";
-import { getSystemWindow, registerSystemWindow } from "@react-ui-os/desktop";
-import { createMacosTheme } from "@react-ui-os/theme-macos";
-import { createUbuntuTheme } from "@react-ui-os/theme-ubuntu";
-import { createWindowsTheme } from "@react-ui-os/theme-windows";
+import type { App, OsTheme } from "@kumo-group/os-ui-core";
+import { getSystemWindow, registerSystemWindow } from "@kumo-group/os-ui-desktop";
+import { createMacosTheme } from "@kumo-group/os-ui-theme-macos";
+import { createUbuntuTheme } from "@kumo-group/os-ui-theme-ubuntu";
+import { createWindowsTheme } from "@kumo-group/os-ui-theme-windows";
 
 export type DemoThemeChoice = "macos" | "windows" | "ubuntu";
 

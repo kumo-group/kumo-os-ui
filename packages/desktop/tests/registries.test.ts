@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { SystemWindowArgs } from "@react-ui-os/core";
+import type { SystemWindowArgs } from "@kumo-group/os-ui-core";
 import {
   listStatusItems,
   registerStatusItem,

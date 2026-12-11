@@ -1,6 +1,6 @@
 /* Brand override for Starlight's defaults. Keeps the docs honest by
    leaning on the framework's tokens rather than fighting them, but tints
-   the accent and softens corners to match the rest of react-ui-os. */
+   the accent and softens corners to match the rest of kumo-os-ui. */
 
 :root {
   --sl-color-accent-low: #1e2a3b;

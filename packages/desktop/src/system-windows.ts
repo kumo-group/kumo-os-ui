@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import type { StorageAdapter, SystemWindowArgs } from "@react-ui-os/core";
+import type { StorageAdapter, SystemWindowArgs } from "@kumo-group/os-ui-core";
 import { Settings } from "./Settings";
 import { SettingsFluentIcon, SettingsIcon } from "./system-icons";
 

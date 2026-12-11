@@ -7,7 +7,7 @@ import {
   markNotificationRead,
   useNotifications,
   type NotificationItem,
-} from "@react-ui-os/core";
+} from "@kumo-group/os-ui-core";
 import { useApps, useTheme } from "./desktop-context";
 import { getChromeMetrics, getDockReservation } from "./util/layout";
 import { useReducedMotion } from "./util/use-reduced-motion";

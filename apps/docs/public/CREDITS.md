@@ -1,7 +1,7 @@
 # Third-party assets
 
 The playground (this demo app) bundles or loads a few third-party assets for
-the OS-clone themes. They are NOT part of the published `@react-ui-os/*`
+the OS-clone themes. They are NOT part of the published `@kumo-os-ui/*`
 packages; the library itself ships no vendor artwork.
 
 ## Ubuntu wallpapers (CC-BY-SA 4.0)
@@ -33,8 +33,8 @@ are not bundled in this repository.
 The example apps' Windows icon variants and the Settings / Recents window icons
 derive from Microsoft Fluent UI System Icons
 (https://github.com/microsoft/fluentui-system-icons), copyright (c) Microsoft
-Corporation, MIT License. These ship in the `@react-ui-os/example-apps` and
-`@react-ui-os/desktop` packages; per-file attribution is in `fluent-icons.tsx`,
+Corporation, MIT License. These ship in the `@kumo-group/os-ui-example-apps` and
+`@kumo-group/os-ui-desktop` packages; per-file attribution is in `fluent-icons.tsx`,
 `system-icons.tsx`, and `RecentsIcon.tsx`. The default Settings gear is from
 Lucide (https://lucide.dev), ISC License.
 

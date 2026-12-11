@@ -1,4 +1,4 @@
-import type { App } from "@react-ui-os/core";
+import type { App } from "@kumo-group/os-ui-core";
 import { notesApp } from "./notes";
 import { calculatorApp } from "./calculator";
 import { clockApp } from "./clock";
@@ -17,7 +17,7 @@ export { calendarApp } from "./calendar";
 export { remindersApp } from "./reminders";
 export { sketchApp } from "./sketch";
 export { terminalApp } from "./terminal";
-export * from "@react-ui-os/icons";
+export * from "@kumo-group/os-ui-icons";
 
 /**
  * The example apps in dock order. A host composes its own app list as

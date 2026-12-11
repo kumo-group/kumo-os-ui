@@ -1,4 +1,4 @@
-import type { OpenWindow } from "@react-ui-os/core";
+import type { OpenWindow } from "@kumo-group/os-ui-core";
 
 /**
  * Plan a Windows "Show desktop" toggle for the active workspace.

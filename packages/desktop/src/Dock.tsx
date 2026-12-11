@@ -14,8 +14,8 @@ import {
   useNotifications,
   useWindowManager,
   windowIdOf,
-} from "@react-ui-os/core";
-import type { App, OsTheme } from "@react-ui-os/core";
+} from "@kumo-group/os-ui-core";
+import type { App, OsTheme } from "@kumo-group/os-ui-core";
 import { useApps, useTheme } from "./desktop-context";
 import { openContextMenu, type ContextMenuItem } from "./context-menu";
 import {

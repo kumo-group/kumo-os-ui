@@ -47,8 +47,8 @@ describe("registry.json", () => {
       });
 
       it("declares the core and desktop packages as dependencies", () => {
-        expect(app.dependencies).toContain("@react-ui-os/core");
-        expect(app.dependencies).toContain("@react-ui-os/desktop");
+        expect(app.dependencies).toContain("@kumo-group/os-ui-core");
+        expect(app.dependencies).toContain("@kumo-group/os-ui-desktop");
       });
 
       it("points at a real source directory and a non-empty file list", () => {

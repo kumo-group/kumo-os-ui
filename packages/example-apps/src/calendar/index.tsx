@@ -1,6 +1,6 @@
-import type { App, AppContentProps } from "@react-ui-os/core";
-import { CalendarIcon } from "@react-ui-os/icons";
-import { CalendarFluentIcon } from "@react-ui-os/icons";
+import type { App, AppContentProps } from "@kumo-group/os-ui-core";
+import { CalendarIcon } from "@kumo-group/os-ui-icons";
+import { CalendarFluentIcon } from "@kumo-group/os-ui-icons";
 import { CalendarContent } from "./CalendarContent";
 
 function Content({ appId }: AppContentProps) {

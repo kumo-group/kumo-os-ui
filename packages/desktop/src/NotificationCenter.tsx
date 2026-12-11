@@ -7,7 +7,7 @@ import {
   removeNotification,
   useNotifications,
   type NotificationItem,
-} from "@react-ui-os/core";
+} from "@kumo-group/os-ui-core";
 import { useApps, useTheme } from "./desktop-context";
 import { NOTIFICATION_CENTER_TOGGLE_EVENT } from "./events";
 import { getChromeMetrics, getDockReservation } from "./util/layout";

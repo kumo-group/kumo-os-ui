@@ -1,12 +1,12 @@
-# @react-ui-os/desktop
+# @kumo-group/os-ui-desktop
 
-The react-ui-os components. One tag renders a working desktop: wallpaper,
+The kumo-os-ui components. One tag renders a working desktop: wallpaper,
 menu bar, dock, draggable windows, launcher, settings, notifications.
 
 ```tsx
-import type { App } from "@react-ui-os/core";
-import { Desktop } from "@react-ui-os/desktop";
-import { macosTheme } from "@react-ui-os/theme-macos";
+import type { App } from "@kumo-group/os-ui-core";
+import { Desktop } from "@kumo-group/os-ui-desktop";
+import { macosTheme } from "@kumo-group/os-ui-theme-macos";
 
 const apps: App[] = [
   { id: "notes", name: "Notes", content: () => <p>Hello, desktop.</p> },
@@ -47,8 +47,8 @@ composition mounts is exported from the package root.
 
 ## Peer dependencies
 
-`react`, `react-dom`, and `@react-ui-os/core`. Core is a peer rather than a
+`react`, `react-dom`, and `@kumo-group/os-ui-core`. Core is a peer rather than a
 regular dependency because its window-manager context and imperative stores
 must be the same instance your own imports resolve to.
 
-Docs: https://saschb2b.github.io/react-ui-os
+Docs: https://github.com/kumo-group/kumo-os-ui#readme

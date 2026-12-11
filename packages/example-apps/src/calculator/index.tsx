@@ -1,7 +1,7 @@
-import type { App } from "@react-ui-os/core";
+import type { App } from "@kumo-group/os-ui-core";
 import { CalculatorContent } from "./Calculator";
-import { CalculatorIcon } from "@react-ui-os/icons";
-import { CalculatorFluentIcon } from "@react-ui-os/icons";
+import { CalculatorIcon } from "@kumo-group/os-ui-icons";
+import { CalculatorFluentIcon } from "@kumo-group/os-ui-icons";
 
 export const calculatorApp: App = {
   id: "calculator",

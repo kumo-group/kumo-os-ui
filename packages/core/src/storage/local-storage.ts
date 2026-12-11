@@ -1,6 +1,6 @@
 import type { StorageAdapter } from "./types";
 
-const CHANGE_EVENT = "react-ui-os:storage-changed";
+const CHANGE_EVENT = "kumo-os-ui:storage-changed";
 
 interface ChangeDetail {
   key: string;

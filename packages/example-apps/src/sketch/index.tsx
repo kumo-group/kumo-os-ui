@@ -1,6 +1,6 @@
-import type { App } from "@react-ui-os/core";
-import { SketchIcon } from "@react-ui-os/icons";
-import { SketchFluentIcon } from "@react-ui-os/icons";
+import type { App } from "@kumo-group/os-ui-core";
+import { SketchIcon } from "@kumo-group/os-ui-icons";
+import { SketchFluentIcon } from "@kumo-group/os-ui-icons";
 import { SketchContent } from "./SketchContent";
 
 export const sketchApp: App = {

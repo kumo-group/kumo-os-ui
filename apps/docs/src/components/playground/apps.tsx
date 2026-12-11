@@ -1,14 +1,14 @@
 import type { CSSProperties } from "react";
-import type { App } from "@react-ui-os/core";
-import { notify } from "@react-ui-os/core";
-import { registerStatusItem, registerSystemWindow } from "@react-ui-os/desktop";
-import { useDesktopContext } from "@react-ui-os/desktop";
-import { applyDemoIcons, applyDemoSettingsIcon } from "@react-ui-os/demo";
-import { exampleApps, HelloFluentIcon } from "@react-ui-os/example-apps";
+import type { App } from "@kumo-group/os-ui-core";
+import { notify } from "@kumo-group/os-ui-core";
+import { registerStatusItem, registerSystemWindow } from "@kumo-group/os-ui-desktop";
+import { useDesktopContext } from "@kumo-group/os-ui-desktop";
+import { applyDemoIcons, applyDemoSettingsIcon } from "@kumo-os-ui/demo";
+import { exampleApps, HelloFluentIcon } from "@kumo-group/os-ui-example-apps";
 import { addRecent, hasRecents } from "./recents";
 import { RecentsFolder } from "./RecentsFolder";
 
-// The docs serves its public/ under the /react-ui-os/ deploy base, so every
+// The docs serves its public/ under the /kumo-os-ui/ deploy base, so every
 // shared-config asset path is prefixed with it.
 const ASSET_BASE = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
@@ -126,7 +126,7 @@ function HelloContent({ focused }: { focused: boolean }) {
 
 // The docs demo carries its own Hello window (with the "Fire a toast" button
 // above), then shares the real app suite and the per-theme icon wiring with the
-// playground via @react-ui-os/demo, so the two surfaces cannot drift.
+// playground via @kumo-os-ui/demo, so the two surfaces cannot drift.
 const helloApp: App = {
   id: "hello",
   name: "Hello",

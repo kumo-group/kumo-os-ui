@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
-import { useWindowManager, windowIdOf, type App } from "@react-ui-os/core";
+import { useWindowManager, windowIdOf, type App } from "@kumo-group/os-ui-core";
 import { useApps, useTheme } from "./desktop-context";
 import { APP_SWITCHER_CYCLE_EVENT } from "./events";
 import { resolveAppIcon } from "./util/app-icon";

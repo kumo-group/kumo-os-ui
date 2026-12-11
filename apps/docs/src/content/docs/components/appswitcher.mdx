@@ -36,7 +36,7 @@ Apps that have no open window are excluded. The switcher targets running apps, n
 Each window in the manager carries a `z` index that's bumped whenever it's focused. The switcher reads windows sorted by `z` descending and dedupes by `appId`, so the topmost stack of focuses is the implicit MRU order. No separate history is needed.
 
 ```tsx
-import { useWindowManager } from "@react-ui-os/core";
+import { useWindowManager } from "@kumo-group/os-ui-core";
 
 const { windows } = useWindowManager();
 const recentApps = [...windows]

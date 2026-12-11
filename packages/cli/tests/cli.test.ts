@@ -101,7 +101,7 @@ describe("run (built-in registry)", () => {
     expect(out).toContain("Notes");
     expect(out).toContain("notesApp");
     expect(out).toContain("index.tsx");
-    expect(out).toContain("@react-ui-os/core");
+    expect(out).toContain("@kumo-group/os-ui-core");
   });
 
   it("fails info on an unknown app", async () => {
@@ -120,7 +120,7 @@ describe("run (built-in registry)", () => {
       .mocked(console.log)
       .mock.calls.map((c) => String(c[0]))
       .join("\n");
-    expect(out).toContain("pnpm add @react-ui-os/core");
+    expect(out).toContain("pnpm add @kumo-group/os-ui-core");
   });
 
   it("prefers the packageManager field over lockfiles", async () => {
@@ -135,14 +135,14 @@ describe("run (built-in registry)", () => {
       .mocked(console.log)
       .mock.calls.map((c) => String(c[0]))
       .join("\n");
-    expect(out).toContain("bun add @react-ui-os/core");
+    expect(out).toContain("bun add @kumo-group/os-ui-core");
   });
 
   it("only lists dependencies the project is missing", async () => {
     writeFileSync(
       join(dir, "package.json"),
       JSON.stringify({
-        dependencies: { "@react-ui-os/core": "*", "@react-ui-os/desktop": "*" },
+        dependencies: { "@kumo-group/os-ui-core": "*", "@kumo-group/os-ui-desktop": "*" },
       }),
       "utf8",
     );
@@ -151,17 +151,17 @@ describe("run (built-in registry)", () => {
       .mocked(console.log)
       .mock.calls.map((c) => String(c[0]))
       .join("\n");
-    expect(out).toContain("@react-ui-os/icons");
-    expect(out).not.toContain("install @react-ui-os/core");
+    expect(out).toContain("@kumo-group/os-ui-icons");
+    expect(out).not.toContain("install @kumo-group/os-ui-core");
 
     vi.mocked(console.log).mockClear();
     writeFileSync(
       join(dir, "package.json"),
       JSON.stringify({
         dependencies: {
-          "@react-ui-os/core": "*",
-          "@react-ui-os/desktop": "*",
-          "@react-ui-os/icons": "*",
+          "@kumo-group/os-ui-core": "*",
+          "@kumo-group/os-ui-desktop": "*",
+          "@kumo-group/os-ui-icons": "*",
         },
       }),
       "utf8",
@@ -209,7 +209,7 @@ function seedThirdPartyRegistry(root: string): string {
         category: "utilities",
         accent: "#38bdf8",
         export: "weatherApp",
-        dependencies: ["@react-ui-os/core", "@react-ui-os/desktop"],
+        dependencies: ["@kumo-group/os-ui-core", "@kumo-group/os-ui-desktop"],
         dir: "apps/weather",
         files: ["index.tsx"],
       },

@@ -11,9 +11,9 @@ export default defineConfig({
     "react",
     "react-dom",
     "react/compiler-runtime",
-    "@react-ui-os/core",
-    "@react-ui-os/icons",
-    "@react-ui-os/desktop",
+    "@kumo-group/os-ui-core",
+    "@kumo-group/os-ui-icons",
+    "@kumo-group/os-ui-desktop",
   ],
   esbuildPlugins: [reactCompilerEsbuild()],
   // esbuild drops "use client" when bundling; restore it so React Server

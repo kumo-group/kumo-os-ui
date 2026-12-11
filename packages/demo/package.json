@@ -1,6 +1,6 @@
 {
-  "name": "@react-ui-os/demo",
-  "version": "0.0.0",
+  "name": "@kumo-os-ui/demo",
+  "version": "0.1.0",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -18,11 +18,11 @@
     "lint": "eslint src"
   },
   "dependencies": {
-    "@react-ui-os/core": "workspace:*",
-    "@react-ui-os/desktop": "workspace:*",
-    "@react-ui-os/theme-macos": "workspace:*",
-    "@react-ui-os/theme-ubuntu": "workspace:*",
-    "@react-ui-os/theme-windows": "workspace:*"
+    "@kumo-group/os-ui-core": "workspace:*",
+    "@kumo-group/os-ui-desktop": "workspace:*",
+    "@kumo-group/os-ui-theme-macos": "workspace:*",
+    "@kumo-group/os-ui-theme-ubuntu": "workspace:*",
+    "@kumo-group/os-ui-theme-windows": "workspace:*"
   },
   "peerDependencies": {
     "react": "^19.0.0"

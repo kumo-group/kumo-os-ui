@@ -4,7 +4,7 @@ import type {
   WindowBounds,
   WindowManagerState,
   WindowPayload,
-} from "@react-ui-os/core";
+} from "@kumo-group/os-ui-core";
 import { getSystemWindow } from "../system-windows";
 import { getChromeMetrics, getWorkArea, type WorkArea } from "./layout";
 

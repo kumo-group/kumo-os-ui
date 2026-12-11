@@ -1,6 +1,6 @@
 {
-  "name": "react-ui-os",
-  "homepage": "https://saschb2b.github.io/react-ui-os",
+  "name": "kumo-os-ui",
+  "homepage": "https://github.com/kumo-group/kumo-os-ui#readme",
   "apps": [
     {
       "id": "notes",
@@ -10,9 +10,9 @@
       "accent": "#f59e0b",
       "export": "notesApp",
       "dependencies": [
-        "@react-ui-os/core",
-        "@react-ui-os/desktop",
-        "@react-ui-os/icons"
+        "@kumo-group/os-ui-core",
+        "@kumo-group/os-ui-desktop",
+        "@kumo-group/os-ui-icons"
       ],
       "dir": "packages/example-apps/src/notes",
       "files": ["index.tsx", "notes-store.ts"]
@@ -25,9 +25,9 @@
       "accent": "#22c55e",
       "export": "calculatorApp",
       "dependencies": [
-        "@react-ui-os/core",
-        "@react-ui-os/desktop",
-        "@react-ui-os/icons"
+        "@kumo-group/os-ui-core",
+        "@kumo-group/os-ui-desktop",
+        "@kumo-group/os-ui-icons"
       ],
       "dir": "packages/example-apps/src/calculator",
       "files": ["index.tsx", "Calculator.tsx", "calc-engine.ts"]
@@ -40,9 +40,9 @@
       "accent": "#f97316",
       "export": "clockApp",
       "dependencies": [
-        "@react-ui-os/core",
-        "@react-ui-os/desktop",
-        "@react-ui-os/icons"
+        "@kumo-group/os-ui-core",
+        "@kumo-group/os-ui-desktop",
+        "@kumo-group/os-ui-icons"
       ],
       "dir": "packages/example-apps/src/clock",
       "files": [
@@ -61,9 +61,9 @@
       "accent": "#ef4444",
       "export": "calendarApp",
       "dependencies": [
-        "@react-ui-os/core",
-        "@react-ui-os/desktop",
-        "@react-ui-os/icons"
+        "@kumo-group/os-ui-core",
+        "@kumo-group/os-ui-desktop",
+        "@kumo-group/os-ui-icons"
       ],
       "dir": "packages/example-apps/src/calendar",
       "files": ["index.tsx", "CalendarContent.tsx", "calendar-store.ts"]
@@ -76,9 +76,9 @@
       "accent": "#fb7185",
       "export": "remindersApp",
       "dependencies": [
-        "@react-ui-os/core",
-        "@react-ui-os/desktop",
-        "@react-ui-os/icons"
+        "@kumo-group/os-ui-core",
+        "@kumo-group/os-ui-desktop",
+        "@kumo-group/os-ui-icons"
       ],
       "dir": "packages/example-apps/src/reminders",
       "files": ["index.tsx", "RemindersContent.tsx", "reminders-store.ts"]
@@ -91,9 +91,9 @@
       "accent": "#a855f7",
       "export": "sketchApp",
       "dependencies": [
-        "@react-ui-os/core",
-        "@react-ui-os/desktop",
-        "@react-ui-os/icons"
+        "@kumo-group/os-ui-core",
+        "@kumo-group/os-ui-desktop",
+        "@kumo-group/os-ui-icons"
       ],
       "dir": "packages/example-apps/src/sketch",
       "files": [
@@ -112,9 +112,9 @@
       "accent": "#06b6d4",
       "export": "terminalApp",
       "dependencies": [
-        "@react-ui-os/core",
-        "@react-ui-os/desktop",
-        "@react-ui-os/icons"
+        "@kumo-group/os-ui-core",
+        "@kumo-group/os-ui-desktop",
+        "@kumo-group/os-ui-icons"
       ],
       "dir": "packages/example-apps/src/terminal",
       "files": ["index.tsx", "Terminal.tsx", "shell.ts"]

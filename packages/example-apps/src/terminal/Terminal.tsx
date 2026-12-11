@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent } from "react";
-import type { AppContentProps } from "@react-ui-os/core";
-import { useWindowManager } from "@react-ui-os/core";
-import { useApp, useApps, useTheme } from "@react-ui-os/desktop";
+import type { AppContentProps } from "@kumo-group/os-ui-core";
+import { useWindowManager } from "@kumo-group/os-ui-core";
+import { useApp, useApps, useTheme } from "@kumo-group/os-ui-desktop";
 import {
   commandNames,
   completeCommand,
@@ -64,7 +64,7 @@ export function TerminalContent({ focused }: AppContentProps) {
 
   const submit = useCallback(
     (raw: string) => {
-      const promptPrefix = `${USER}@react-ui-os ${CWD} ${PROMPT_GLYPH} `;
+      const promptPrefix = `${USER}@kumo-os-ui ${CWD} ${PROMPT_GLYPH} `;
       // Always echo the entered line with its prompt, even when empty, so the
       // scrollback reads like a real session.
       appendLines([{ kind: "command", text: `${promptPrefix}${raw}` }]);
@@ -262,7 +262,7 @@ export function TerminalContent({ focused }: AppContentProps) {
 /** Seed scrollback shown on first mount. */
 function bootLines(): ScrollLine[] {
   const texts = [
-    "react-ui-os terminal",
+    "kumo-os-ui terminal",
     `Type help for a list of commands. Try: ${commandNames().slice(0, 4).join(", ")}.`,
   ];
   return texts.map((text, id) => ({ id, kind: "output", text }));

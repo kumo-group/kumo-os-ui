@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type CSSProperties, type ReactNode } from "react";
-import { Slider, useTheme } from "@react-ui-os/desktop";
+import { Slider, useTheme } from "@kumo-group/os-ui-desktop";
 import {
   BrushIcon,
   DownloadIcon,

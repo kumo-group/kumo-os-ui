@@ -34,7 +34,7 @@ Because the menu bar is hidden, there is no status tray and no clock in this sta
 Themes are pure data, so write a small factory and build the active theme per request from the tenant's config. The one override most tenants care about is the brand accent that tints the dock tiles and the focused-window highlight:
 
 ```tsx title="src/shell-theme.ts"
-import type { OsTheme } from "@react-ui-os/core";
+import type { OsTheme } from "@kumo-group/os-ui-core";
 
 export function createShellTheme({ accent }: { accent: string }): OsTheme {
   return {
@@ -69,7 +69,7 @@ export function createShellTheme({ accent }: { accent: string }): OsTheme {
 Then build it per request and mount it. A fresh object per render means nothing leaks between tenants:
 
 ```tsx title="src/Shell.tsx"
-import { Desktop } from "@react-ui-os/desktop";
+import { Desktop } from "@kumo-group/os-ui-desktop";
 import { createShellTheme } from "./shell-theme";
 import { modulesForPlan } from "./modules";
 import type { Tenant } from "./tenant";

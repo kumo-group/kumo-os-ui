@@ -1,4 +1,4 @@
-import type { App, OsTheme } from "@react-ui-os/core";
+import type { App, OsTheme } from "@kumo-group/os-ui-core";
 import type { ComponentType } from "react";
 
 /**

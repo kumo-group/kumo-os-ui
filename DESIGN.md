@@ -1,4 +1,4 @@
-# react-ui-os Design System
+# kumo-os-ui Design System
 
 The library presents itself as an operating system, not a webpage. Every visual decision should reinforce that. This file is the source of truth for the visual direction and how the token system is intended to be used.
 

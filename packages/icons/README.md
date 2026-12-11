@@ -1,4 +1,4 @@
-# @react-ui-os/icons
+# @kumo-group/os-ui-icons
 
 A curated, license-vetted set of app icons kept in this repo, so building a new
 app means picking from here instead of sourcing icons externally each time.
@@ -18,7 +18,7 @@ app provides one component per style it wants to support:
 | fluent | `XxxFluentIcon` | Windows        | Microsoft Fluent System Icons, MIT    |
 
 ```ts
-import { NotesIcon, NotesFluentIcon } from "@react-ui-os/icons";
+import { NotesIcon, NotesFluentIcon } from "@kumo-group/os-ui-icons";
 
 const notesApp: App = {
   id: "notes",

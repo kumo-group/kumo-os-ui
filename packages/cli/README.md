@@ -1,13 +1,13 @@
-# @react-ui-os/cli
+# @kumo-group/os-ui-cli
 
-Installs react-ui-os apps into your project. Apps are not bundled into the
+Installs kumo-os-ui apps into your project. Apps are not bundled into the
 library; you copy the ones you want into your own codebase, so you own the
 files and can edit them after install.
 
 ```bash
-npx @react-ui-os/cli list
-npx @react-ui-os/cli info notes
-npx @react-ui-os/cli add notes
+npx @kumo-group/os-ui-cli list
+npx @kumo-group/os-ui-cli info notes
+npx @kumo-group/os-ui-cli add notes
 ```
 
 `add` copies an app's files into `src/os-apps/<id>/` (or `os-apps/<id>/` when
@@ -25,11 +25,11 @@ Install from any registry, not just the built-in one:
 
 ```bash
 # build a self-contained registry from your registry.json and host it
-npx @react-ui-os/cli build registry.json --out public/registry.json
+npx @kumo-group/os-ui-cli build registry.json --out public/registry.json
 
 # anyone installs from the hosted file
-npx @react-ui-os/cli add weather --registry https://you.example/registry.json
-npx @react-ui-os/cli list --registry https://you.example/registry.json
+npx @kumo-group/os-ui-cli add weather --registry https://you.example/registry.json
+npx @kumo-group/os-ui-cli list --registry https://you.example/registry.json
 ```
 
 A local `registry.json` works with `--registry ./registry.json` directly (it

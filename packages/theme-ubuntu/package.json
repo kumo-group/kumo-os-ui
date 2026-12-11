@@ -1,14 +1,14 @@
 {
-  "name": "@react-ui-os/theme-ubuntu",
-  "version": "0.0.0",
-  "private": true,
-  "description": "Ubuntu/GNOME theme for react-ui-os: top bar with centered clock, left dock, Yaru colors and GNOME motion.",
+  "name": "@kumo-group/os-ui-theme-ubuntu",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Ubuntu/GNOME theme for kumo-os-ui: top bar with centered clock, left dock, Yaru colors and GNOME motion.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/saschb2b/react-ui-os.git",
+    "url": "git+https://github.com/kumo-group/kumo-os-ui.git",
     "directory": "packages/theme-ubuntu"
   },
-  "homepage": "https://saschb2b.github.io/react-ui-os",
+  "homepage": "https://github.com/kumo-group/kumo-os-ui#readme",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -40,11 +40,15 @@
     "test": "vitest run"
   },
   "peerDependencies": {
-    "@react-ui-os/core": "workspace:*"
+    "@kumo-group/os-ui-core": "workspace:*"
   },
   "devDependencies": {
-    "@react-ui-os/core": "workspace:*",
+    "@kumo-group/os-ui-core": "workspace:*",
     "typescript": "^6.0.0",
     "vitest": "^3.0.0"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   }
 }

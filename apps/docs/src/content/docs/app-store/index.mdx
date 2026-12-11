@@ -1,6 +1,6 @@
 ---
 title: App Store
-description: Browse the react-ui-os app registry and install apps into your own project with the CLI.
+description: Browse the kumo-os-ui app registry and install apps into your own project with the CLI.
 sidebar:
   order: 1
 ---
@@ -8,15 +8,15 @@ sidebar:
 import AppRegistry from "~/components/AppRegistry.astro";
 
 Apps are not bundled into the library. They live in a registry, and you copy
-the ones you want into your own project with the react-ui-os CLI. The files
+the ones you want into your own project with the kumo-os-ui CLI. The files
 land in your codebase, so you own them and can edit them after install.
 
 Each app is a React component tree plus a small `App` descriptor. Installing
-one copies its source files and lists `@react-ui-os/core` and
-`@react-ui-os/desktop` as dependencies; nothing else is pulled in.
+one copies its source files and lists `@kumo-group/os-ui-core` and
+`@kumo-group/os-ui-desktop` as dependencies; nothing else is pulled in.
 
 :::note[Prerequisites]
-You need `@react-ui-os/core` and `@react-ui-os/desktop` installed. No config
+You need `@kumo-group/os-ui-core` and `@kumo-group/os-ui-desktop` installed. No config
 and no other tooling: the CLI copies the app into `src/os-apps/<id>/` (or
 `os-apps/<id>/` when the project has no `src` directory). Override the location
 with `--dir`.
@@ -31,8 +31,8 @@ register the app. The last step is to import its `App` descriptor and pass it
 in the `apps` array.
 
 ```tsx
-import { Desktop } from "@react-ui-os/desktop";
-import { macosTheme } from "@react-ui-os/theme-macos";
+import { Desktop } from "@kumo-group/os-ui-desktop";
+import { macosTheme } from "@kumo-group/os-ui-theme-macos";
 import { notesApp } from "./os-apps/notes";
 
 export function App() {
@@ -47,11 +47,11 @@ strip out the parts you do not need.
 ## Other commands
 
 ```bash
-npx @react-ui-os/cli list                  # show every app in the registry
-npx @react-ui-os/cli info notes            # files, sizes, and dependencies before you add
-npx @react-ui-os/cli add calculator clock  # add more than one at once
-npx @react-ui-os/cli add notes --dir app/desktop-apps
-npx @react-ui-os/cli add notes --force     # overwrite existing files
+npx @kumo-group/os-ui-cli list                  # show every app in the registry
+npx @kumo-group/os-ui-cli info notes            # files, sizes, and dependencies before you add
+npx @kumo-group/os-ui-cli add calculator clock  # add more than one at once
+npx @kumo-group/os-ui-cli add notes --dir app/desktop-apps
+npx @kumo-group/os-ui-cli add notes --force     # overwrite existing files
 ```
 
 ## Build your own
@@ -60,7 +60,7 @@ Apps are not limited to this list, and they do not have to live in this repo.
 You can host your own registry and install from it:
 
 ```bash
-npx @react-ui-os/cli add weather --registry https://you.example/registry.json
+npx @kumo-group/os-ui-cli add weather --registry https://you.example/registry.json
 ```
 
 [Publish an app](/app-store/publish/) walks through authoring an app, adding it

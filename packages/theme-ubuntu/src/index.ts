@@ -1,4 +1,4 @@
-import type { OsTheme } from "@react-ui-os/core";
+import type { OsTheme } from "@kumo-group/os-ui-core";
 
 export interface UbuntuThemeOptions {
   /**
@@ -276,4 +276,4 @@ export function createUbuntuTheme(options: UbuntuThemeOptions = {}): OsTheme {
   };
 }
 
-export type { OsTheme } from "@react-ui-os/core";
+export type { OsTheme } from "@kumo-group/os-ui-core";
