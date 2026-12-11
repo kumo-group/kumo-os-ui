@@ -73,7 +73,7 @@ If you reach for depth 3 features on the most common path, the API is undersized
 
 - `@kumo-group/os-ui-core`: types, hooks, the window-manager reducer, the storage adapter, the settings applier, vanilla stores (notifications). No JSX outside the provider. No browser globals at module load. No theme assumptions.
 - `@kumo-group/os-ui-desktop`: the components. Depends on `core` for types and hooks, never on a specific theme. Every visual decision comes from `useTheme()`.
-- `@kumo-os-ui/theme-*`: pure data. Depends on `core` for types only.
+- `@kumo-group/os-ui-theme-*`: pure data. Depends on `core` for types only.
 
 A theme that can't express a token a component needs means the contract is undersized, not the theme.
 

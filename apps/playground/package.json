@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@kumo-group/os-ui-core": "workspace:*",
-    "@kumo-os-ui/demo": "workspace:*",
+    "@kumo-group/os-ui-demo": "workspace:*",
     "@kumo-group/os-ui-desktop": "workspace:*",
     "@kumo-group/os-ui-example-apps": "workspace:*",
     "@kumo-group/os-ui-icons": "workspace:*",

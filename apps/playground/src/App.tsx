@@ -14,7 +14,7 @@ import {
   persistThemeChoice,
   readInitialThemeChoice,
   type DemoThemeChoice,
-} from "@kumo-os-ui/demo";
+} from "@kumo-group/os-ui-demo";
 import { exampleApps, HelloFluentIcon } from "@kumo-group/os-ui-example-apps";
 import { addRecent, hasRecents } from "./recents";
 import { RecentsFolder } from "./RecentsFolder";
@@ -24,7 +24,7 @@ import { ThemeSwitcher } from "./ThemeSwitcher";
 import { UbuntuQuickSettings } from "./UbuntuQuickSettings";
 
 // The apps, per-theme icons, theme builder, and Settings icons all come from
-// the shared @kumo-os-ui/demo config so the playground and the docs embed
+// the shared @kumo-group/os-ui-demo config so the playground and the docs embed
 // stay in sync. "/" is the playground's asset base (it serves public/ at root).
 const ASSET_BASE = "/";
 

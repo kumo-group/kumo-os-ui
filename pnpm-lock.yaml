@@ -65,6 +65,9 @@ importers:
       '@kumo-group/os-ui-core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@kumo-group/os-ui-demo':
+        specifier: workspace:*
+        version: link:../../packages/demo
       '@kumo-group/os-ui-desktop':
         specifier: workspace:*
         version: link:../../packages/desktop
@@ -83,9 +86,6 @@ importers:
       '@kumo-group/os-ui-theme-windows':
         specifier: workspace:*
         version: link:../../packages/theme-windows
-      '@kumo-os-ui/demo':
-        specifier: workspace:*
-        version: link:../../packages/demo
       astro:
         specifier: ^6.4.2
         version: 6.4.2(@types/node@24.12.4)(lightningcss@1.32.0)(rollup@4.60.4)(yaml@2.9.0)
@@ -117,6 +117,9 @@ importers:
       '@kumo-group/os-ui-core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@kumo-group/os-ui-demo':
+        specifier: workspace:*
+        version: link:../../packages/demo
       '@kumo-group/os-ui-desktop':
         specifier: workspace:*
         version: link:../../packages/desktop
@@ -135,9 +138,6 @@ importers:
       '@kumo-group/os-ui-theme-windows':
         specifier: workspace:*
         version: link:../../packages/theme-windows
-      '@kumo-os-ui/demo':
-        specifier: workspace:*
-        version: link:../../packages/demo
       react:
         specifier: ^19.0.0
         version: 19.2.6

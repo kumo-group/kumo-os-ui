@@ -93,7 +93,7 @@ packages/
   theme-ubuntu/                  # @kumo-group/os-ui-theme-ubuntu (Ubuntu/GNOME clone: top bar + left dock)
   icons/                         # @kumo-group/os-ui-icons (license-vetted app icon components: line + fluent styles)
   example-apps/                  # @kumo-group/os-ui-example-apps (ready-made demo app registry)
-  demo/                          # @kumo-os-ui/demo (internal source-only demo scene shared by playground + docs)
+  demo/                          # @kumo-group/os-ui-demo (internal source-only demo scene shared by playground + docs)
   cli/                           # @kumo-group/os-ui-cli (copies registry apps into a consumer codebase)
 tooling/
   react-compiler-esbuild.mjs     # runs babel-plugin-react-compiler inside the tsup builds

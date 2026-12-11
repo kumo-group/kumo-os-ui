@@ -7,9 +7,9 @@ A working OS-style desktop for React. One tag renders the whole thing: wallpaper
 </p>
 
 <p align="center">
-  <a href="https://github.com/kumo-group/kumo-os-ui#readme/playground"><b>Try the playground</b></a>
+  <a href="https://kumo-group.github.io/kumo-os-ui/playground"><b>Try the playground</b></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/kumo-group/kumo-os-ui#readme/"><b>Read the docs</b></a>
+  <a href="https://kumo-group.github.io/kumo-os-ui/"><b>Read the docs</b></a>
 </p>
 
 ## Install
@@ -46,7 +46,7 @@ That single tag produces the wallpaper, dock, draggable resizable windows, focus
   </tr>
 </table>
 
-The same components carry all three. Swap the theme and the dock, the window controls, the menu bar, and the launcher all change. There is more in the box too: workspaces, Mission Control, an app switcher (Cmd-Tab), window snapping, a Finder-style file explorer, and a context-menu system. See the [docs](https://github.com/kumo-group/kumo-os-ui#readme/) for the full tour.
+The same components carry all three. Swap the theme and the dock, the window controls, the menu bar, and the launcher all change. There is more in the box too: workspaces, Mission Control, an app switcher (Cmd-Tab), window snapping, a Finder-style file explorer, and a context-menu system. See the [docs](https://kumo-group.github.io/kumo-os-ui/) for the full tour.
 
 ## App Store
 
@@ -56,7 +56,7 @@ Apps are not bundled into the library. Prebuilt ones live in a registry, and you
 npx @kumo-group/os-ui-cli add notes
 ```
 
-That copies the app's files into your codebase, so you own them and can edit them after install, then prints the dependencies to install and how to register it. Notes, Calculator, Clock, Calendar, Reminders, Sketch, and Terminal are in the registry today. Browse them in the [App Store](https://github.com/kumo-group/kumo-os-ui#readme/app-store/), or [publish your own](https://github.com/kumo-group/kumo-os-ui#readme/app-store/publish/) so others can install it.
+That copies the app's files into your codebase, so you own them and can edit them after install, then prints the dependencies to install and how to register it. Notes, Calculator, Clock, Calendar, Reminders, Sketch, and Terminal are in the registry today. Browse them in the [App Store](https://kumo-group.github.io/kumo-os-ui/app-store/), or [publish your own](https://kumo-group.github.io/kumo-os-ui/app-store/publish/) so others can install it.
 
 ## Why this exists
 
@@ -90,11 +90,11 @@ const notes: App = {
 };
 ```
 
-- **Apps** are data. One object reaches four surfaces. ([docs](https://github.com/kumo-group/kumo-os-ui#readme/quickstart/))
-- **Themes** are token bags. `palette`, `shape`, `motion`, `blur`, `wallpaper`, and a `chrome` lever that moves the dock, hides the menu bar, or swaps the window controls. The library knows the metaphor; the theme dresses it. The three clones are reference themes, not the ceiling: write your own as one object, or click one together in the [theme editor](https://github.com/kumo-group/kumo-os-ui#readme/theme-editor/) and copy the file out. ([docs](https://github.com/kumo-group/kumo-os-ui#readme/themes/overview/))
-- **Storage** is swappable. Defaults to `localStorage`; pass your own adapter for server-backed or cross-device sync. ([docs](https://github.com/kumo-group/kumo-os-ui#readme/api/storageadapter/))
+- **Apps** are data. One object reaches four surfaces. ([docs](https://kumo-group.github.io/kumo-os-ui/quickstart/))
+- **Themes** are token bags. `palette`, `shape`, `motion`, `blur`, `wallpaper`, and a `chrome` lever that moves the dock, hides the menu bar, or swaps the window controls. The library knows the metaphor; the theme dresses it. The three clones are reference themes, not the ceiling: write your own as one object, or click one together in the [theme editor](https://kumo-group.github.io/kumo-os-ui/theme-editor/) and copy the file out. ([docs](https://kumo-group.github.io/kumo-os-ui/themes/overview/))
+- **Storage** is swappable. Defaults to `localStorage`; pass your own adapter for server-backed or cross-device sync. ([docs](https://kumo-group.github.io/kumo-os-ui/api/storageadapter/))
 
-The same primitives are reachable at three depths: `<Desktop>` for the full composition, `<DesktopProvider>` plus the surfaces you want, or the hooks (`useWindowManager`, `useTheme`, `useSettings`) to drive it from outside. The 80% case is one tag. The [docs](https://github.com/kumo-group/kumo-os-ui#readme/) cover the rest.
+The same primitives are reachable at three depths: `<Desktop>` for the full composition, `<DesktopProvider>` plus the surfaces you want, or the hooks (`useWindowManager`, `useTheme`, `useSettings`) to drive it from outside. The 80% case is one tag. The [docs](https://kumo-group.github.io/kumo-os-ui/) cover the rest.
 
 ## Development
 
@@ -122,7 +122,7 @@ kumo-os-ui/
     cli/                         # @kumo-group/os-ui-cli (installs apps from the registry)
     example-apps/                # @kumo-group/os-ui-example-apps (the registry's seed apps)
     icons/                       # @kumo-group/os-ui-icons (license-vetted app icon components)
-    demo/                        # @kumo-os-ui/demo (shared playground/docs demo scene)
+    demo/                        # @kumo-group/os-ui-demo (shared playground/docs demo scene)
     theme-macos/               # @kumo-group/os-ui-theme-macos (macOS)
     theme-windows/               # @kumo-group/os-ui-theme-windows (Windows)
     theme-ubuntu/                # @kumo-group/os-ui-theme-ubuntu (Ubuntu)

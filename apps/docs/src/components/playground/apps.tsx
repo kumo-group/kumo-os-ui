@@ -3,7 +3,7 @@ import type { App } from "@kumo-group/os-ui-core";
 import { notify } from "@kumo-group/os-ui-core";
 import { registerStatusItem, registerSystemWindow } from "@kumo-group/os-ui-desktop";
 import { useDesktopContext } from "@kumo-group/os-ui-desktop";
-import { applyDemoIcons, applyDemoSettingsIcon } from "@kumo-os-ui/demo";
+import { applyDemoIcons, applyDemoSettingsIcon } from "@kumo-group/os-ui-demo";
 import { exampleApps, HelloFluentIcon } from "@kumo-group/os-ui-example-apps";
 import { addRecent, hasRecents } from "./recents";
 import { RecentsFolder } from "./RecentsFolder";
@@ -126,7 +126,7 @@ function HelloContent({ focused }: { focused: boolean }) {
 
 // The docs demo carries its own Hello window (with the "Fire a toast" button
 // above), then shares the real app suite and the per-theme icon wiring with the
-// playground via @kumo-os-ui/demo, so the two surfaces cannot drift.
+// playground via @kumo-group/os-ui-demo, so the two surfaces cannot drift.
 const helloApp: App = {
   id: "hello",
   name: "Hello",

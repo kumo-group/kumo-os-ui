@@ -1,7 +1,7 @@
 # Third-party assets
 
 The playground (this demo app) bundles or loads a few third-party assets for
-the OS-clone themes. They are NOT part of the published `@kumo-os-ui/*`
+the OS-clone themes. They are NOT part of the published `@kumo-group/os-ui-*`
 packages; the library itself ships no vendor artwork.
 
 ## Ubuntu wallpapers (CC-BY-SA 4.0)

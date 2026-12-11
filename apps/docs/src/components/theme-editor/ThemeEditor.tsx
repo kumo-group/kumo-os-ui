@@ -6,7 +6,7 @@ import {
   buildDemoTheme,
   demoWallpapers,
   type DemoThemeChoice,
-} from "@kumo-os-ui/demo";
+} from "@kumo-group/os-ui-demo";
 import { createMacosTheme } from "@kumo-group/os-ui-theme-macos";
 import { docsApps } from "../playground/apps";
 import {

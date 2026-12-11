@@ -9,7 +9,7 @@ import {
   persistThemeChoice,
   readInitialThemeChoice,
   type DemoThemeChoice,
-} from "@kumo-os-ui/demo";
+} from "@kumo-group/os-ui-demo";
 import { docsApps } from "./apps";
 import {
   NOTIFICATION_CENTER_TOGGLE_EVENT,
@@ -24,7 +24,7 @@ import { ThemeSwitcher } from "./ThemeSwitcher";
 import { UbuntuQuickSettings } from "./UbuntuQuickSettings";
 
 // The docs serves its public/ under the /kumo-os-ui/ deploy base. The apps,
-// per-theme icons, and theme builder all come from the shared @kumo-os-ui/demo
+// per-theme icons, and theme builder all come from the shared @kumo-group/os-ui-demo
 // config so this embed and the playground cannot drift.
 const ASSET_BASE = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL

@@ -5,7 +5,7 @@ import mdx from "@astrojs/mdx";
 import starlight from "@astrojs/starlight";
 import { rehypeBaseLinks } from "./plugins/rehype-base-links.mjs";
 
-// Resolve every @kumo-os-ui/* workspace package to its TypeScript source.
+// Resolve every @kumo-group/os-ui-* workspace package to its TypeScript source.
 // The docs site is built straight from source (the deploy workflow runs
 // `pnpm --filter docs build` without building the libraries first), so the
 // `dist/` directories don't exist on a clean checkout. The `source` export
@@ -23,7 +23,7 @@ const PACKAGES = [
   "theme-windows",
 ];
 const sourceAliases = PACKAGES.map((name) => ({
-  find: `@kumo-os-ui/${name}`,
+  find: `@kumo-group/os-ui-${name}`,
   replacement: fileURLToPath(
     new URL(`../../packages/${name}/src/index.ts`, import.meta.url),
   ),
@@ -32,7 +32,7 @@ const sourceAliases = PACKAGES.map((name) => ({
 // GitHub Pages deploy. Change `site` and drop `base` once a custom domain
 // is wired up via a CNAME file. The workflow at .github/workflows/docs.yml
 // reads neither: it just builds with these values baked in.
-const SITE = process.env.ASTRO_SITE ?? "https://saschb2b.github.io";
+const SITE = process.env.ASTRO_SITE ?? "https://kumo-group.github.io";
 const BASE = process.env.ASTRO_BASE ?? "/kumo-os-ui";
 
 // Social card image used by every page. Using the macOS desktop wallpaper as
